@@ -1,15 +1,11 @@
 # Synatra Client SDK
 
-A JavaScript client for interacting with the Synatra staking program on Solana.
+JavaScript SDK for interacting with the Synatra staking protocol on Solana.
 
-## Features
+It provides two entrypoints built on a single shared core and cluster-agnostic IDL pipeline (`sushicounter/synatra-solana-contract#243`):
 
-- Stake SOL → get ySOL receipt tokens
-- Stake USDC → get yUSD receipt tokens
-- Unstake receipt tokens to get original assets back
-- Full TypeScript support via JSDoc annotations
-- Priority fee management
-- Comprehensive error handling
+- **`synatra-client`** — Public customer/dapp client (`SynatraClient`) using the reduced public IDL (`stake_sol`, `stake_token`, `unstake`, reads, Jupiter `zap`, and Synatra REST API reads).
+- **`synatra-client/admin`** — Full-featured admin/manager/oracle client (`SynatraAdminClient`) using the full IDL (`initialize`, `createPool`, `setRates`, `updateLimit`, `fulfill*`, `withdraw*`, and `latest`-only `updateConfig` / `updatePoolRoles`) with both **unsigned instruction builders** (for multisig / Observatory proposals) and **signer `.rpc()` helpers**.
 
 ## Installation
 
@@ -17,176 +13,65 @@ A JavaScript client for interacting with the Synatra staking program on Solana.
 npm install synatra-client
 ```
 
-## Quick Start
+## Public Client (`synatra-client`)
 
 ```javascript
-import { SynatraClient } from "synatra-client";
-import { Keypair } from "@solana/web3.js";
+import { SynatraClient } from 'synatra-client'
+import { Keypair } from '@solana/web3.js'
 
-// Create or load your keypair
-const keypair = Keypair.generate(); // or Keypair.fromSecretKey(secretKey)
-
-// Initialize client
+const keypair = Keypair.generate()
 const client = new SynatraClient(
-  "https://api.mainnet-beta.solana.com", // RPC URL
-  keypair, // user keypair
-  "https://api.synatra.xyz", // optional Synatra API URL (default shown)
-  1000, // optional priority fee in microlamports
-  false // optional enable logging (default: false)
-);
-
-// Stake SOL → get ySOL receipt tokens
-try {
-  const poolId = 0; // use 0 for SOL, 1 for USDC
-  const amount = 1_000_000_000; // 1 SOL (in lamports)
-  const signature = await client.stake(poolId, amount);
-  console.log(`Stake successful: ${signature}`);
-} catch (error) {
-  console.error("Staking failed:", error);
-}
-```
-
-## Usage with Wallet Adapters
-
-### Phantom Wallet
-
-```javascript
-import { PhantomWalletAdapter } from "@solana/wallet-adapter-phantom";
-
-const phantom = new PhantomWalletAdapter();
-await phantom.connect();
-
-const client = new SynatraClient("https://api.mainnet-beta.solana.com", null);
-client.setWallet(phantom);
-```
-
-## Examples
-
-### Staking USDC → get yUSD receipt tokens
-
-```javascript
-// Stake 100 USDC to get yUSD receipt tokens
-const poolId = 1; // USDC pool
-const decimals = 6; // USDC decimals
-const amount = 100 * Math.pow(10, decimals);
-const signature = await client.stake(poolId, amount);
-```
-
-### Unstaking yUSD receipt tokens
-
-```javascript
-// Unstake 50 yUSD receipt tokens to get USDC back
-const poolId = 1; // USDC pool
-const decimals = 6; // yUSD receipt token decimals
-const receiptAmount = 50 * Math.pow(10, decimals);
-const signature = await client.unstake(poolId, receiptAmount);
-```
-
-### Getting Pool Information
-
-```javascript
-const poolId = 1;
-const pool = await client.getPool(poolId);
-if (pool) {
-  console.log("Pool stake rate:", pool.stakeRate);
-  console.log("Pool unstake rate:", pool.unstakeRate);
-}
-```
-
-### Setting Priority Fees
-
-```javascript
-// Set priority fee to 1000 microlamports
-client.setPriorityFee(1000);
-
-// Or during initialization
-const client = new SynatraClient(rpcUrl, null, undefined, 1000);
-```
-
-## API Reference
-
-### Constructor
-
-```javascript
-new SynatraClient(
-  rpcUrl: string,
-  userKeypair?: Keypair,
-  synatraApiUrl?: string,
-  priorityFeeMicroLamports?: number,
-  enableLogging?: boolean
+  'https://api.mainnet-beta.solana.com',
+  keypair,
+  'https://api.synatra.xyz', // optional API URL
+  1000, // optional priority fee (microlamports)
+  false // optional logging
 )
+
+// Stake / unstake
+await client.stake(0, 1_000_000_000)
+await client.unstake(0, 500_000_000)
+
+// Dynamic pool & API reads
+const pools = await client.getPools()
+const claims = await client.getClaims()
 ```
 
-Parameters:
+### Selecting IDL Target & Program Address (Mainnet Deployed vs. Latest `main`)
 
-- `rpcUrl`: Solana RPC endpoint URL
-- `userKeypair`: User keypair for signing (optional, can be set later with `setWallet`)
-- `synatraApiUrl`: Synatra API URL (optional, defaults to production API)
-- `priorityFeeMicroLamports`: Priority fee in microlamports (optional, default: 0)
-- `enableLogging`: Enable console error logging (optional, default: false)
-
-### Methods
-
-#### `setWallet(wallet)`
-
-Set the wallet for signing transactions.
-
-#### `setPriorityFee(priorityFeeMicroLamports)`
-
-Update the priority fee for transactions.
-
-#### `getPool(poolId)`
-
-Fetch pool information.
-
-#### `getCurrentSupply(poolId)`
-
-Get current supply of a pool's receipt token.
-
-#### `stake(poolId, amount)`
-
-Stake SOL or SPL tokens.
-
-#### `unstake(poolId, receiptAmount)`
-
-Unstake tokens and create claim record.
-
-#### `getClaims()`
-
-Get all claims for the connected wallet.
+By default, both clients load the **deployed mainnet IDL** and `synatfE5AvWtbDT9sSvDsF9gmeqR9qeq3FA84bhxWur`. To target an undeployed `main` build on devnet/localnet:
 
 ```javascript
-const claims = await client.getClaims();
-claims.forEach((claim) => {
-  console.log(`Claim ${claim.address}: ${claim.claimAmount} lamports`);
-  console.log(
-    `Status: ${
-      claim.claimed
-        ? "Claimed"
-        : claim.fulfilled
-        ? "Ready to claim"
-        : "Processing"
-    }`
-  );
-});
+const client = new SynatraClient(rpcUrl, null, apiUrl, 0, false, {
+  idlTarget: 'latest', // 'deployed' (default) | 'latest'
+  programAddress: 'G2HTbxYa9XpiZviwnjtTrPCpfRxT8c6L9BvvJFo59ESx',
+})
 ```
 
-## Error Handling
+## Admin Client (`synatra-client/admin`)
 
-The client includes built-in error handling for common scenarios:
+### Unsigned Instruction Building (Zero Private Keys — Observatory / Multisig)
 
 ```javascript
-try {
-  await client.stake(poolId, amount);
-} catch (error) {
-  if (error.message === "No wallet set") {
-    // Handle wallet not connected
-  } else if (error.message === "Pool not found") {
-    // Handle invalid pool
-  } else {
-    // Handle other errors
-  }
-}
+import { SynatraAdminClient } from 'synatra-client/admin'
+
+const admin = new SynatraAdminClient(rpcUrl, null, apiUrl, 0, false, {
+  idlTarget: 'latest',
+  programAddress,
+})
+
+const ix = await admin.buildSetRatesInstruction(0, 105_000, 104_500, {
+  signer: managerPubkey,
+})
+```
+
+### Signed Operations (Tests / Scripts)
+
+```javascript
+const admin = new SynatraAdminClient(rpcUrl, adminKeypair)
+await admin.setRates(0, 105_000, 104_500)
+await admin.fulfill(0, 42)
+await admin.withdraw(1, 1_000_000, destinationPubkey)
 ```
 
 ## Python and Rust
@@ -196,10 +81,9 @@ Offline Python and Rust clients built on the same IDL live in [`python/`](python
 `stake_token` and `unstake` instructions and decode pool and claim accounts. They are not part of
 the npm package.
 
-## Quality Assurance
+## Testing
 
-This package is thoroughly tested with comprehensive Jest test suites covering client initialization, input validation, pool operations, and staking functionality. The test suite includes compatibility checks for different Node.js versions and validates both success and error scenarios.
-
-## Support
-
-For support, join our [Discord channel](https://discord.gg/DKvknQqGzH).
+```bash
+npm test      # Jest unit + vector tests
+npm run test:all  # JS, Python, and Rust test suites
+```

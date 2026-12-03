@@ -1,9 +1,18 @@
 {
   "name": "synatra-client",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "A JavaScript client for interacting with the Synatra staking program on Solana.",
   "main": "SynatraClient.js",
   "type": "module",
+  "exports": {
+    ".": "./SynatraClient.js",
+    "./admin": "./admin.js",
+    "./synatra-idl.json": "./synatra-idl.json",
+    "./idl/deployed": "./idl/deployed.json",
+    "./idl/deployed-public": "./idl/deployed-public.json",
+    "./idl/latest": "./idl/latest.json",
+    "./idl/latest-public": "./idl/latest-public.json"
+  },
   "transform": {},
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
@@ -14,6 +23,9 @@
   },
   "files": [
     "SynatraClient.js",
+    "admin.js",
+    "src/",
+    "idl/",
     "synatra-idl.json",
     "README.md"
   ],

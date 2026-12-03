@@ -33,7 +33,9 @@ describe('cross-language vectors', () => {
       cwd: new URL('..', import.meta.url),
       encoding: 'utf8',
     })
-    const files = JSON.parse(out)[0].files.map((f) => f.path)
+    const parsed = JSON.parse(out)
+    const pack = Array.isArray(parsed) ? parsed[0] : Object.values(parsed)[0]
+    const files = pack.files.map((f) => f.path)
     expect(files.filter((f) => /^(python|rust)\//.test(f))).toEqual([])
     expect(files).toContain('SynatraClient.js')
   })
