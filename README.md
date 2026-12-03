@@ -2,7 +2,7 @@
 
 JavaScript SDK for interacting with the Synatra staking protocol on Solana.
 
-It provides two entrypoints built on a single shared core and cluster-agnostic IDL pipeline (`sushicounter/synatra-solana-contract#243`):
+It provides two entrypoints built on a single shared core and cluster-agnostic IDL pipeline (`synatraxyz/solana#243`):
 
 - **`synatra-client`** — Public customer/dapp client (`SynatraClient`) using the reduced public IDL (`stake_sol`, `stake_token`, `unstake`, reads, Jupiter `zap`, and Synatra REST API reads).
 - **`synatra-client/admin`** — Full-featured admin/manager/oracle client (`SynatraAdminClient`) using the full IDL (`initialize`, `createPool`, `setRates`, `updateLimit`, `fulfill*`, `withdraw*`, and `latest`-only `updateConfig` / `updatePoolRoles`) with both **unsigned instruction builders** (for multisig / Observatory proposals) and **signer `.rpc()` helpers**.

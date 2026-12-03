@@ -31,7 +31,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sushicounter/synatra-client.git"
+    "url": "git+https://github.com/synatraxyz/client.git"
   },
   "keywords": [
     "solana",
@@ -40,9 +40,9 @@
   ],
   "author": "0xcounter",
   "bugs": {
-    "url": "https://github.com/sushicounter/synatra-client/issues"
+    "url": "https://github.com/synatraxyz/client/issues"
   },
-  "homepage": "https://github.com/sushicounter/synatra-client#readme",
+  "homepage": "https://github.com/synatraxyz/client#readme",
   "dependencies": {
     "@coral-xyz/anchor": "^0.32.1",
     "@solana/spl-token": "^0.4.9",
