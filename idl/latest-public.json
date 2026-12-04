@@ -31,40 +31,7 @@
         },
         {
           "name": "pool",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "writable": true
         },
         {
           "name": "receipt_token",
@@ -195,7 +162,6 @@
       "accounts": [
         {
           "name": "signer",
-          "writable": true,
           "signer": true
         },
         {
@@ -204,44 +170,10 @@
           "signer": true
         },
         {
-          "name": "pool",
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "name": "pool"
         },
         {
-          "name": "stake_token",
-          "writable": true
+          "name": "stake_token"
         },
         {
           "name": "receipt_token",
@@ -552,7 +484,6 @@
       "accounts": [
         {
           "name": "signer",
-          "writable": true,
           "signer": true
         },
         {
@@ -562,40 +493,7 @@
         },
         {
           "name": "pool",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "writable": true
         },
         {
           "name": "receipt_token",
@@ -700,10 +598,6 @@
           "writable": true
         },
         {
-          "name": "associated_token_program",
-          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
-        },
-        {
           "name": "token_program",
           "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
         },
@@ -773,6 +667,21 @@
       "code": 6014,
       "name": "ClaimCounterExhausted",
       "msg": "Claim counter is exhausted"
+    },
+    {
+      "code": 6015,
+      "name": "ZeroReceiptAmount",
+      "msg": "Stake amount is too small to mint any receipt tokens"
+    },
+    {
+      "code": 6016,
+      "name": "ZeroPayoutAmount",
+      "msg": "Unstake amount is too small to pay out anything"
+    },
+    {
+      "code": 6018,
+      "name": "PoolTypeMismatch",
+      "msg": "Pool stake token does not match this instruction type"
     }
   ],
   "types": [

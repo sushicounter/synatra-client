@@ -2,10 +2,11 @@
 
 JavaScript SDK for interacting with the Synatra staking protocol on Solana.
 
-It provides two entrypoints built on a single shared core and cluster-agnostic IDL pipeline (`synatraxyz/solana#243`):
+It provides three typed entrypoints built on a single shared core, cluster-agnostic IDL pipeline (`synatraxyz/solana#243`), and OpenAPI schema (`synatraxyz/api#106`):
 
 - **`synatra-client`** — Public customer/dapp client (`SynatraClient`) using the reduced public IDL (`stake_sol`, `stake_token`, `unstake`, reads, Jupiter `zap`, and Synatra REST API reads).
 - **`synatra-client/admin`** — Full-featured admin/manager/oracle client (`SynatraAdminClient`) using the full IDL (`initialize`, `createPool`, `setRates`, `updateLimit`, `fulfill*`, `withdraw*`, and `latest`-only `updateConfig` / `updatePoolRoles`) with both **unsigned instruction builders** (for multisig / Observatory proposals) and **signer `.rpc()` helpers**.
+- **`synatra-client/api`** — Lightweight, zero-dependency read-only REST client (`SynatraApiClient`) with TypeScript definitions generated deterministically from `synatraxyz/api/openapi.json`.
 
 ## Installation
 
@@ -73,6 +74,18 @@ await admin.setRates(0, 105_000, 104_500)
 await admin.fulfill(0, 42)
 await admin.withdraw(1, 1_000_000, destinationPubkey)
 ```
+
+## Typed Protocol API Client (`synatra-client/api`)
+
+```javascript
+import { SynatraApiClient } from 'synatra-client/api'
+
+const api = new SynatraApiClient() // defaults to https://api.synatra.xyz
+const pools = await api.getPools()
+const claims = await api.getPoolClaims(0, { fulfilled: false })
+```
+
+TypeScript declarations (`types/api.d.ts`) are generated deterministically from `openapi/synatra-api.json` (`npm run api:types && npm run api:types:check`).
 
 ## Python and Rust
 
