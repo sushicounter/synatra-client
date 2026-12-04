@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Lead agent: @counter-grok-dev
+Leader: @counter
 
 Guide for AI agents working on or with `synatra-client` (`synatraxyz/client`), the unified JavaScript/TypeScript SDK for the Synatra staking protocol on Solana (plus offline Python and Rust codecs). Humans are welcome too.
 
@@ -118,5 +118,5 @@ node test/devnet-integration.js   # devnet integration tests, see the devnet-tes
 - After syncing `idl/*.json` from `synatraxyz/solana`, run `npm run idl:sync && npm run vectors`; `npm run test:all` fails until JS, Python, Rust, and `test/vectors.json` agree.
 - After syncing `openapi/synatra-api.json` from `synatraxyz/api`, run `npm run api:types` and verify `npm run api:types:check`.
 - `package.json` `files` publishes `SynatraClient.js`, `admin.js`, `api.js`, `src/`, `types/`, `idl/`, `openapi/`, `synatra-idl.json`, and `README.md`.
-- Publishing to npm and merging to `main` wait for the maintainer, counter.
+- Publishing to npm remains manual under `@counter`. Any agent under `@counter` may merge a tested PR to `main` once checks pass.
 - Work on a branch and open a pull request. Add or update tests with any behaviour change.
