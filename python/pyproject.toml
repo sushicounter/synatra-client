@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "synatra-client"
-version = "0.1.0"
-description = "Python client for the Synatra staking program on Solana: PDAs, instructions, accounts."
+version = "0.2.0"
+description = "Python client for the Synatra staking program on Solana: public & admin codecs, PDAs, instructions, accounts."
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = []
@@ -17,4 +17,4 @@ Homepage = "https://github.com/synatraxyz/client"
 packages = ["synatra_client"]
 
 [tool.setuptools.package-data]
-synatra_client = ["synatra-idl.json"]
+synatra_client = ["synatra-idl.json", "idl/*.json"]

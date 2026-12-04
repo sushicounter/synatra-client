@@ -30,9 +30,12 @@
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:python": "cd python && python3 -m unittest discover -s tests",
     "test:rust": "cargo test --manifest-path rust/Cargo.toml",
-    "test:all": "npm run api:types:check && npm test && npm run test:python && npm run test:rust",
+    "test:all": "npm run idl:check && npm run api:types:check && npm test && npm run test:python && npm run test:rust",
+    "idl:sync": "node scripts/sync-idls.mjs",
+    "idl:check": "node scripts/sync-idls.mjs --check",
     "api:types": "node scripts/generate-api-types.mjs",
     "api:types:check": "node scripts/generate-api-types.mjs --check",
+    "mcp": "node mcp/server.js",
     "vectors": "node test/vectors.js"
   },
   "files": [
