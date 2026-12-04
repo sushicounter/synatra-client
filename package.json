@@ -1,6 +1,6 @@
 {
   "name": "synatra-client",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "A JavaScript client for interacting with the Synatra staking program on Solana.",
   "main": "SynatraClient.js",
   "types": "types/index.d.ts",
