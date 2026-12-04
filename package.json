@@ -3,29 +3,46 @@
   "version": "2.2.0",
   "description": "A JavaScript client for interacting with the Synatra staking program on Solana.",
   "main": "SynatraClient.js",
+  "types": "types/index.d.ts",
   "type": "module",
   "exports": {
-    ".": "./SynatraClient.js",
-    "./admin": "./admin.js",
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./SynatraClient.js"
+    },
+    "./admin": {
+      "types": "./types/admin.d.ts",
+      "default": "./admin.js"
+    },
+    "./api": {
+      "types": "./types/api.d.ts",
+      "default": "./api.js"
+    },
     "./synatra-idl.json": "./synatra-idl.json",
     "./idl/deployed": "./idl/deployed.json",
     "./idl/deployed-public": "./idl/deployed-public.json",
     "./idl/latest": "./idl/latest.json",
-    "./idl/latest-public": "./idl/latest-public.json"
+    "./idl/latest-public": "./idl/latest-public.json",
+    "./openapi/synatra-api.json": "./openapi/synatra-api.json"
   },
   "transform": {},
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:python": "cd python && python3 -m unittest discover -s tests",
     "test:rust": "cargo test --manifest-path rust/Cargo.toml",
-    "test:all": "npm test && npm run test:python && npm run test:rust",
+    "test:all": "npm run api:types:check && npm test && npm run test:python && npm run test:rust",
+    "api:types": "node scripts/generate-api-types.mjs",
+    "api:types:check": "node scripts/generate-api-types.mjs --check",
     "vectors": "node test/vectors.js"
   },
   "files": [
     "SynatraClient.js",
     "admin.js",
+    "api.js",
     "src/",
+    "types/",
     "idl/",
+    "openapi/",
     "synatra-idl.json",
     "README.md"
   ],

@@ -202,6 +202,8 @@ export class SynatraCore {
     this.synatraApiUrl = synatraApiUrl
     /** @type {boolean} */
     this.enableLogging = enableLogging
+    /** @type {Map<string, Promise<any>>} */
+    this._inflight = new Map()
     setProvider(this.provider)
   }
 
@@ -369,6 +371,16 @@ export class SynatraCore {
       }
       return null
     }
+  }
+
+  /**
+   * The slot a confirmed transaction landed in, or null if the node has no status.
+   * @param {string} signature
+   * @returns {Promise<number|null>}
+   */
+  async getSignatureSlot(signature) {
+    const { value } = await this.connection.getSignatureStatus(signature)
+    return value?.slot ?? null
   }
 
   /**
@@ -667,11 +679,22 @@ export class SynatraCore {
   async _fetchJson(path) {
     if (!this.synatraApiUrl) return null
     const base = this.synatraApiUrl.replace(/\/+$/, '')
-    const response = await fetch(`${base}${path}`)
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`)
+    const url = `${base}${path}`
+    let request = this._inflight.get(url)
+    if (!request) {
+      request = fetch(url)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`)
+          }
+          return response.json()
+        })
+        .finally(() => {
+          if (this._inflight.get(url) === request) this._inflight.delete(url)
+        })
+      this._inflight.set(url, request)
     }
-    return response.json()
+    return request
   }
 
   /**
@@ -733,14 +756,24 @@ export class SynatraCore {
     return this._fetchJson(`/transactions/users/${address}?limit=${limit}&offset=${offset}`)
   }
 
+  async getApys() {
+    if (!this.synatraApiUrl) return null
+    return this._fetchJson('/apys')
+  }
+
   async getPoolApy(poolId) {
     if (!this.synatraApiUrl) return null
     return this._fetchJson(`/pools/${poolId}/apy`)
   }
 
-  async getPoolsHistory() {
+  async getPoolsHistory(days = 90) {
     if (!this.synatraApiUrl) return null
-    return this._fetchJson('/pools/history')
+    if (days === null || days === undefined) {
+      return this._fetchJson('/pools/history')
+    }
+    const DAY = 86400
+    const from = Math.floor(Date.now() / 1000 / DAY) * DAY - days * DAY
+    return this._fetchJson(`/pools/history?from=${from}`)
   }
 
   async getStats() {
@@ -751,5 +784,10 @@ export class SynatraCore {
   async getPrices() {
     if (!this.synatraApiUrl) return null
     return this._fetchJson('/history/floors/pools')
+  }
+
+  async getLatestPrices() {
+    if (!this.synatraApiUrl) return null
+    return this._fetchJson('/prices')
   }
 }

@@ -45,42 +45,7 @@
         },
         {
           "name": "pool",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  103,
-                  108,
-                  111,
-                  98,
-                  97,
-                  108
-                ]
-              }
-            ]
-          }
+          "writable": true
         },
         {
           "name": "receipt_token",
@@ -145,41 +110,7 @@
           "signer": true
         },
         {
-          "name": "pool",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "name": "pool"
         },
         {
           "name": "claim_record",
@@ -215,49 +146,14 @@
           "signer": true
         },
         {
-          "name": "pool",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "name": "pool"
         },
         {
           "name": "claim_record",
           "writable": true
         },
         {
-          "name": "stake_token",
-          "writable": true
+          "name": "stake_token"
         },
         {
           "name": "claimer"
@@ -533,40 +429,7 @@
         },
         {
           "name": "pool",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "writable": true
         }
       ],
       "args": [
@@ -605,40 +468,7 @@
         },
         {
           "name": "pool",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "writable": true
         },
         {
           "name": "receipt_token",
@@ -769,7 +599,6 @@
       "accounts": [
         {
           "name": "signer",
-          "writable": true,
           "signer": true
         },
         {
@@ -778,44 +607,10 @@
           "signer": true
         },
         {
-          "name": "pool",
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "name": "pool"
         },
         {
-          "name": "stake_token",
-          "writable": true
+          "name": "stake_token"
         },
         {
           "name": "receipt_token",
@@ -1126,7 +921,6 @@
       "accounts": [
         {
           "name": "signer",
-          "writable": true,
           "signer": true
         },
         {
@@ -1136,40 +930,7 @@
         },
         {
           "name": "pool",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "writable": true
         },
         {
           "name": "receipt_token",
@@ -1274,10 +1035,6 @@
           "writable": true
         },
         {
-          "name": "associated_token_program",
-          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
-        },
-        {
           "name": "token_program",
           "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
         },
@@ -1368,40 +1125,7 @@
         },
         {
           "name": "pool",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "writable": true
         }
       ],
       "args": [
@@ -1453,40 +1177,7 @@
         },
         {
           "name": "pool",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "writable": true
         }
       ],
       "args": [
@@ -1519,53 +1210,15 @@
       "accounts": [
         {
           "name": "manager",
-          "writable": true,
           "signer": true
         },
         {
           "name": "pool",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "writable": true
         },
         {
           "name": "destination",
           "writable": true
-        },
-        {
-          "name": "system_program",
-          "address": "11111111111111111111111111111111"
         }
       ],
       "args": [
@@ -1594,44 +1247,10 @@
           "signer": true
         },
         {
-          "name": "pool",
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  102,
-                  111,
-                  114,
-                  109,
-                  97,
-                  116,
-                  33,
-                  32,
-                  40,
-                  34,
-                  112,
-                  111,
-                  111,
-                  108,
-                  45,
-                  123,
-                  125,
-                  34,
-                  44,
-                  32,
-                  112,
-                  111,
-                  111,
-                  108
-                ]
-              }
-            ]
-          }
+          "name": "pool"
         },
         {
-          "name": "token",
-          "writable": true
+          "name": "token"
         },
         {
           "name": "destination"
@@ -1878,6 +1497,60 @@
       ]
     }
   ],
+  "events": [
+    {
+      "name": "ConfigUpdated",
+      "discriminator": [
+        40,
+        241,
+        230,
+        122,
+        11,
+        19,
+        198,
+        194
+      ]
+    },
+    {
+      "name": "LimitUpdated",
+      "discriminator": [
+        158,
+        152,
+        142,
+        153,
+        183,
+        215,
+        114,
+        93
+      ]
+    },
+    {
+      "name": "PoolRolesUpdated",
+      "discriminator": [
+        160,
+        19,
+        46,
+        191,
+        20,
+        196,
+        90,
+        160
+      ]
+    },
+    {
+      "name": "RatesUpdated",
+      "discriminator": [
+        226,
+        199,
+        10,
+        214,
+        35,
+        195,
+        215,
+        40
+      ]
+    }
+  ],
   "errors": [
     {
       "code": 6000,
@@ -1953,6 +1626,26 @@
       "code": 6014,
       "name": "ClaimCounterExhausted",
       "msg": "Claim counter is exhausted"
+    },
+    {
+      "code": 6015,
+      "name": "ZeroReceiptAmount",
+      "msg": "Stake amount is too small to mint any receipt tokens"
+    },
+    {
+      "code": 6016,
+      "name": "ZeroPayoutAmount",
+      "msg": "Unstake amount is too small to pay out anything"
+    },
+    {
+      "code": 6017,
+      "name": "ClaimAlreadyFulfilled",
+      "msg": "Claim has already been fulfilled"
+    },
+    {
+      "code": 6018,
+      "name": "PoolTypeMismatch",
+      "msg": "Pool stake token does not match this instruction type"
     }
   ],
   "types": [
@@ -1989,6 +1682,30 @@
       }
     },
     {
+      "name": "ConfigUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "old_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_admin",
+            "type": "pubkey"
+          },
+          {
+            "name": "old_allow_public_pool_creation",
+            "type": "bool"
+          },
+          {
+            "name": "new_allow_public_pool_creation",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
       "name": "Global",
       "type": {
         "kind": "struct",
@@ -2004,6 +1721,26 @@
           {
             "name": "allow_public_pool_creation",
             "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "LimitUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "old_limit",
+            "type": "u64"
+          },
+          {
+            "name": "new_limit",
+            "type": "u64"
           }
         ]
       }
@@ -2047,6 +1784,66 @@
           },
           {
             "name": "nonce",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PoolRolesUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "old_manager",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_manager",
+            "type": "pubkey"
+          },
+          {
+            "name": "old_oracle",
+            "type": "pubkey"
+          },
+          {
+            "name": "new_oracle",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RatesUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "pool",
+            "type": "pubkey"
+          },
+          {
+            "name": "signer",
+            "type": "pubkey"
+          },
+          {
+            "name": "old_stake_rate",
+            "type": "u64"
+          },
+          {
+            "name": "new_stake_rate",
+            "type": "u64"
+          },
+          {
+            "name": "old_unstake_rate",
+            "type": "u64"
+          },
+          {
+            "name": "new_unstake_rate",
             "type": "u64"
           }
         ]

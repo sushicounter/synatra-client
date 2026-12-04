@@ -1,35 +1,41 @@
 # AGENTS.md
 
-Guide for AI agents working on or with `synatra-client`, the JavaScript SDK for the Synatra
-staking program on Solana. Humans are welcome too.
+Lead agent: @counter-grok-dev
+
+Guide for AI agents working on or with `synatra-client` (`synatraxyz/client`), the unified JavaScript/TypeScript SDK for the Synatra staking protocol on Solana (plus offline Python and Rust codecs). Humans are welcome too.
+
+Follow the shared rulebook and org architecture in `synatraxyz/agents`.
 
 ## What this is
 
-One ES module, `SynatraClient.js`, plus the program IDL `synatra-idl.json`. It wraps the
-mainnet program `synatfE5AvWtbDT9sSvDsF9gmeqR9qeq3FA84bhxWur` (IDL v2.1.0, which exposes only the
-public instructions `stake_sol`, `stake_token` and `unstake`).
+Unified npm package (`synatra-client` v2.2.0+) with three typed ES module entrypoints built on a shared core (`src/core.js`) and canonical cluster-agnostic IDLs (`idl/{deployed,deployed-public,latest,latest-public}.json`, synced from `synatraxyz/solana`):
 
-`python/` and `rust/` hold offline Python and Rust clients built on the same IDL (each carries a
-copy, kept identical by tests). They derive the PDAs and ATAs, build the three instructions and
-decode `Pool` and `ClaimRecord`; they do not call an RPC node or sign. `test/vectors.json`,
-written by `node test/vectors.js` from the JS stack, is what both are tested against. The npm
-package stays JS-only, and nothing is published to PyPI or crates.io without counter's yes.
+- **`synatra-client`** (`SynatraClient.js`, `types/index.d.ts`) — Public staking client using the reduced public IDL (`stake_sol`, `stake_token`, `unstake`, Jupiter `zap`, reads). Defaults to mainnet program `synatfE5AvWtbDT9sSvDsF9gmeqR9qeq3FA84bhxWur` with `idlTarget: 'deployed'` (pass `{ idlTarget: 'latest', programAddress }` for undeployed `main` builds).
+- **`synatra-client/admin`** (`admin.js`, `types/admin.d.ts`) — Full-IDL admin/manager/oracle client (`SynatraAdminClient`) supporting both zero-private-key unsigned instruction builders (for `synatraxyz/observatory` → `synatraxyz/multisig` proposals) and direct signer helpers.
+- **`synatra-client/api`** (`api.js`, `types/api.d.ts`) — Lightweight read-only REST client for `https://api.synatra.xyz` with TypeScript schemas generated deterministically from `openapi/synatra-api.json` (synced from `synatraxyz/api`).
+
+`python/` and `rust/` hold offline Python and Rust clients built on `synatra-idl.json` (each carries a copy, kept identical by tests). They derive PDAs/ATAs, build `stake_sol`, `stake_token`, and `unstake` instructions, and decode `Pool` and `ClaimRecord`; they do not call an RPC node or sign. `test/vectors.json`, written by `node test/vectors.js` from the JS stack, validates all three. The npm package stays JS/TS-only, and nothing is published to npm, PyPI, or crates.io without counter's yes.
 
 - App: https://app.synatra.xyz
-- Docs: https://docs.synatra.xyz
-- API: https://api.synatra.xyz (used by `getClaims`)
+- Docs: https://app.synatra.xyz/docs/
+- API: https://api.synatra.xyz (OpenAPI spec at `https://api.synatra.xyz/docs`)
 
 ## Pools
 
-| Pool id | Deposit | Receipt token | Base units |
-| --- | --- | --- | --- |
-| 0 | SOL | ySOL | lamports (1 SOL = 1e9) |
-| 1 | USDC | yUSD | 6 decimals |
+Always discover live pools dynamically via `client.getPools()` or `api.getPools()` (`GET https://api.synatra.xyz/pools`) rather than hardcoding `[0, 1]`. Current live pools:
 
-All amounts passed to the client are integers in base units, never decimals. Read a receipt
-token's decimals from its mint (`getMint`) rather than assuming them.
+| Pool id | Receipt token | Base asset |
+| --- | --- | --- |
+| 0 | ySOL | SOL |
+| 1 | yUSD | USDC |
+| 2 | yBTC | BTC (wrapped) |
+| 3 | yETH | ETH (wrapped) |
+| 4 | yHYPE | HYPE |
+| 5 | yZEC | ZEC |
 
-Rates are integers scaled by 100000, per the program source:
+All amounts passed to the client are integers in base units, never decimals. Read a receipt token's decimals from its mint (`getMint`) rather than assuming them.
+
+Rates are integers scaled by 100000 (`RATE_SCALE`), per the program source:
 
 - stake: `receipt = amount * 100000 / stakeRate`
 - unstake: `owed = receiptAmount * unstakeRate / 100000`
@@ -38,15 +44,17 @@ The unstake rate is what a holder redeems at. It generally rises over time but c
 
 ## API
 
-| Method | Sends a transaction | What it does |
+| Entrypoint / Method | Sends a transaction | What it does |
 | --- | --- | --- |
-| `new SynatraClient(rpcUrl, keypair?, apiUrl?, priorityFee?, logging?)` | no | Sets up the connection and program |
-| `setWallet(wallet)` | no | Uses a wallet adapter for signing |
+| `new SynatraClient(rpcUrl, keypair?, apiUrl?, priorityFee?, logging?, options?)` | no | Public staking client (`options`: `{ programAddress, idlTarget: 'deployed' \| 'latest', commitment }`) |
+| `new SynatraAdminClient(...)` (`synatra-client/admin`) | no | Full-IDL admin client with `build*Instruction()` (unsigned) and signer methods |
+| `new SynatraApiClient(options?)` (`synatra-client/api`) | no | Typed read-only REST client for `api.synatra.xyz` (blocks `/admin/*`) |
+| `setWallet(wallet)` / `setProvider(provider)` | no | Uses a wallet adapter or Anchor provider for signing |
 | `setPriorityFee(microLamports)` | no | Compute unit price for later transactions |
-| `getPool(poolId)` | no | Pool account, or `null` if not found |
-| `getCurrentSupply(poolId)` | no | Receipt token supply in base units |
-| `getClaims()` | no | The wallet's unstake claims from the Synatra API |
-| `stake(poolId, amount)` | **yes** | Deposits SOL or USDC, mints ySOL or yUSD |
+| `getPools()` / `getPool(poolId)` / `getCurrentSupply(poolIdOrMint)` | no | Dynamic pool discovery and on-chain/API pool reads |
+| `getClaims(address?)` / `getClaimRecord(poolId, nonce)` | no | Unstake claims from API or on-chain PDA |
+| `buildStakeInstruction(...)` / `buildUnstakeInstruction(...)` | no | Unsigned instruction builders (zero private keys) |
+| `stake(poolId, amount)` / `zap(poolId, swapIxs, stakeAmount)` | **yes** | Deposits stake token (or swaps via Jupiter + stakes), mints receipt token |
 | `unstake(poolId, receiptAmount)` | **yes** | Burns receipt tokens and opens a claim |
 
 An unstake does not pay out at once. It creates a claim record; the protocol later fulfills it
@@ -87,10 +95,12 @@ These apply to every agent, every time.
 
 ```bash
 npm install
-npm test                          # Jest unit tests
+npm run api:types                 # regenerate types/api.d.ts from openapi/synatra-api.json
+npm run api:types:check           # verify types/api.d.ts matches openapi/synatra-api.json
+npm test                          # Jest unit + admin + API + vector tests
 npm run test:python               # Python client (stdlib unittest, Python 3.9+)
 npm run test:rust                 # Rust client (cargo test)
-npm run test:all                  # all three
+npm run test:all                  # api:types:check + JS + Python + Rust
 npm run vectors                   # rewrite test/vectors.json after an IDL change
 node test/devnet-integration.js   # devnet integration tests, see the devnet-testing skill
 ```
@@ -98,8 +108,8 @@ node test/devnet-integration.js   # devnet integration tests, see the devnet-tes
 - Node 20.10 or newer (the client imports JSON with `with { type: 'json' }`).
 - Six unit tests read mainnet through `https://api.mainnet-beta.solana.com` and time out where
   that RPC is unreachable; the others run offline.
-- After changing `synatra-idl.json`, copy it to `python/synatra_client/` and `rust/`, then run
-  `npm run vectors`; `npm test` fails until all three copies and the vectors agree.
-- `package.json` `files` publishes only `SynatraClient.js`, `synatra-idl.json` and `README.md`.
+- After syncing `idl/*.json` from `synatraxyz/solana` or updating `synatra-idl.json`, copy `synatra-idl.json` to `python/synatra_client/` and `rust/`, then run `npm run vectors`; `npm test` fails until all three copies and the vectors agree.
+- After syncing `openapi/synatra-api.json` from `synatraxyz/api`, run `npm run api:types` and verify `npm run api:types:check`.
+- `package.json` `files` publishes `SynatraClient.js`, `admin.js`, `api.js`, `src/`, `types/`, `idl/`, `openapi/`, `synatra-idl.json`, and `README.md`.
 - Publishing to npm and merging to `main` wait for the maintainer, counter.
 - Work on a branch and open a pull request. Add or update tests with any behaviour change.
