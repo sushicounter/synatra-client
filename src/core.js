@@ -1,5 +1,5 @@
 import * as anchor from '@coral-xyz/anchor'
-import { getMint, ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID } from '@solana/spl-token'
+import { getMint, unpackMint, ASSOCIATED_TOKEN_PROGRAM_ID, TOKEN_PROGRAM_ID } from '@solana/spl-token'
 import deployedFullIdl from '../idl/deployed.json' with { type: 'json' }
 import deployedPublicIdl from '../idl/deployed-public.json' with { type: 'json' }
 import latestFullIdl from '../idl/latest.json' with { type: 'json' }
@@ -244,6 +244,8 @@ export class SynatraCore {
     this.synatraApiUrl = synatraApiUrl
     /** @type {boolean} */
     this.enableLogging = enableLogging
+    /** @type {number} */
+    this.apiTimeoutMs = opts.apiTimeoutMs ?? 10_000
     /** @type {Map<string, Promise<any>>} */
     this._inflight = new Map()
     setProvider(this.provider)
@@ -317,20 +319,34 @@ export class SynatraCore {
   }
 
   _validateAmount(amount) {
-    if (typeof amount !== 'number' || amount <= 0) {
-      throw new Error('Amount must be positive')
+    if (typeof amount === 'number') {
+      if (!Number.isFinite(amount) || amount <= 0) throw new Error('Amount must be positive')
+      return
     }
+    if (typeof amount === 'bigint') {
+      if (amount <= 0n) throw new Error('Amount must be positive')
+      return
+    }
+    if (typeof amount === 'string' && /^\d+$/.test(amount) && BigInt(amount) > 0n) {
+      return
+    }
+    throw new Error('Amount must be positive')
+  }
+
+  _toBn(value) {
+    return new BN(typeof value === 'bigint' ? value.toString(10) : value)
   }
 
   async _validateTokenBalance(tokenMint, requiredAmount) {
+    const required = BigInt(typeof requiredAmount === 'number' ? Math.trunc(requiredAmount) : requiredAmount)
     if (tokenMint.toString() === SOLANA_TOKEN_ADDRESS) {
-      const balance = await this.connection.getBalance(this.userPublicKey)
-      if (balance < requiredAmount) throw new Error('Insufficient SOL balance')
+      const balance = BigInt(await this.connection.getBalance(this.userPublicKey))
+      if (balance < required) throw new Error('Insufficient SOL balance')
     } else {
       const userTokenAta = this._getAta(this.userPublicKey, tokenMint)
       try {
         const balance = await this.connection.getTokenAccountBalance(userTokenAta)
-        if (Number(balance.value.amount) < requiredAmount) {
+        if (BigInt(balance.value.amount) < required) {
           throw new Error('Insufficient token balance')
         }
       } catch (err) {
@@ -475,7 +491,7 @@ export class SynatraCore {
 
     if (stakeToken.toString() === SOLANA_TOKEN_ADDRESS) {
       return this.program.methods
-        .stakeSol(new BN(amount))
+        .stakeSol(this._toBn(amount))
         .accounts({
           signer,
           payer,
@@ -490,7 +506,7 @@ export class SynatraCore {
     }
 
     return this.program.methods
-      .stakeToken(new BN(amount))
+      .stakeToken(this._toBn(amount))
       .accounts({
         signer,
         payer,
@@ -531,7 +547,7 @@ export class SynatraCore {
     const userReceiptAta = this._getAta(signer, receiptToken)
 
     return this.program.methods
-      .unstake(new BN(receiptAmount))
+      .unstake(this._toBn(receiptAmount))
       .accounts({
         signer,
         payer,
@@ -565,7 +581,7 @@ export class SynatraCore {
 
     if (stakeToken.toString() === SOLANA_TOKEN_ADDRESS) {
       return this.program.methods
-        .stakeSol(new BN(amount))
+        .stakeSol(this._toBn(amount))
         .accounts({
           signer: this.userPublicKey,
           payer: this.userPublicKey,
@@ -581,7 +597,7 @@ export class SynatraCore {
     }
 
     return this.program.methods
-      .stakeToken(new BN(amount))
+      .stakeToken(this._toBn(amount))
       .accounts({
         signer: this.userPublicKey,
         payer: this.userPublicKey,
@@ -618,7 +634,7 @@ export class SynatraCore {
     const userReceiptAta = this._getAta(this.userPublicKey, receiptToken)
 
     return this.program.methods
-      .unstake(new BN(receiptAmount))
+      .unstake(this._toBn(receiptAmount))
       .accounts({
         signer: this.userPublicKey,
         payer: this.userPublicKey,
@@ -711,10 +727,32 @@ export class SynatraCore {
 
     const signed = await this.provider.wallet.signTransaction(new VersionedTransaction(message))
     const signature = await this.connection.sendRawTransaction(signed.serialize())
-    await this.connection.confirmTransaction(
+    const confirmation = await this.connection.confirmTransaction(
       { signature, blockhash, lastValidBlockHeight },
       'confirmed'
     )
+    if (confirmation?.value?.err) {
+      const error = new Error(`Transaction failed on-chain: ${signature}`)
+      error.signature = signature
+      error.txError = confirmation.value.err
+      const failedIndex = confirmation.value.err?.InstructionError?.[0]
+      const failedProgram =
+        typeof failedIndex === 'number' ? instructions[failedIndex]?.programId : undefined
+      if (failedProgram) error.failedProgramId = failedProgram.toBase58()
+      if (typeof this.connection.getTransaction === 'function') {
+        try {
+          const tx = await this.connection.getTransaction(signature, {
+            commitment: 'confirmed',
+            maxSupportedTransactionVersion: 0,
+          })
+          const logs = tx?.meta?.logMessages
+          if (Array.isArray(logs)) error.logs = logs
+        } catch {
+          // Best-effort log attribution; preserve the on-chain error.
+        }
+      }
+      throw error
+    }
     return signature
   }
 
@@ -724,7 +762,11 @@ export class SynatraCore {
     const url = `${base}${path}`
     let request = this._inflight.get(url)
     if (!request) {
-      request = fetch(url)
+      const init =
+        this.apiTimeoutMs > 0 && typeof AbortSignal?.timeout === 'function'
+          ? { signal: AbortSignal.timeout(this.apiTimeoutMs) }
+          : undefined
+      request = (init ? fetch(url, init) : fetch(url))
         .then((response) => {
           if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`)
@@ -757,10 +799,14 @@ export class SynatraCore {
   }
 
   /**
-   * Fetch all pools from the Synatra API, or discover dynamically on-chain from Global.count.
+   * Fetch all pools from the Synatra API, or read them from chain in a batched
+   * `getMultipleAccountsInfo` fallback (discovering pool IDs dynamically from `Global.count`
+   * when `poolIds` is omitted).
+   * @param {number[]|null} [poolIds=null]
+   * @param {{ knownReceiptMints?: Array<string|PublicKey> }} [opts={}]
    * @returns {Promise<Array>}
    */
-  async getPools() {
+  async getPools(poolIds = null, opts = {}) {
     if (this.synatraApiUrl) {
       try {
         return await this._fetchJson('/pools')
@@ -770,27 +816,96 @@ export class SynatraCore {
         }
       }
     }
-    const count = await this._fetchPoolCountFromChain()
-    if (!count) return []
-    const ids = Array.from({ length: count }, (_, i) => i)
-    const pools = await Promise.all(
-      ids.map(async (id) => {
-        const pool = await this.getPool(id)
-        if (!pool) return null
-        const currentSupply = await this.getCurrentSupply(pool.receiptToken)
-        return {
-          id: pool.id,
-          stakeRate: pool.stakeRate,
-          unstakeRate: pool.unstakeRate,
-          nonce: pool.nonce,
-          maxSupply: pool.receiptMaxSupply,
-          stakeTokenMint: pool.stakeToken.toString(),
-          receiptTokenMint: pool.receiptToken.toString(),
-          currentSupply,
+    return this._getPoolsFromChain(poolIds, opts)
+  }
+
+  async _getPoolsFromChain(poolIds = null, opts = {}) {
+    let ids = poolIds
+    if (!Array.isArray(ids)) {
+      const count = await this._fetchPoolCountFromChain()
+      if (!count) return []
+      ids = Array.from({ length: count }, (_, i) => i)
+    }
+    if (!ids.length) return []
+
+    const poolKeys = ids.map((id) => this._getPoolPublicKey(id))
+    const knownMints = [
+      ...new Set((opts?.knownReceiptMints || []).filter(Boolean).map((m) => String(m))),
+    ]
+    let infos
+    try {
+      infos = await this.connection.getMultipleAccountsInfo([
+        ...poolKeys,
+        ...knownMints.map((m) => new PublicKey(m)),
+      ])
+    } catch (err) {
+      if (this.enableLogging) {
+        console.error('pools not readable from chain:', err)
+      }
+      return []
+    }
+
+    const supplies = new Map()
+    knownMints.forEach((mint, i) => {
+      const info = infos[poolKeys.length + i]
+      if (info) {
+        try {
+          supplies.set(mint, Number(unpackMint(new PublicKey(mint), info).supply))
+        } catch {
+          // Ignore unreadable mint account.
         }
-      })
-    )
-    return pools.filter(Boolean)
+      }
+    })
+
+    const pools = []
+    poolKeys.forEach((_key, i) => {
+      if (!infos[i]) return
+      try {
+        pools.push(this.program.coder.accounts.decode('pool', infos[i].data))
+      } catch (err) {
+        if (this.enableLogging) {
+          console.error(`pool ${ids[i]} not decodable:`, err)
+        }
+      }
+    })
+
+    const missing = [
+      ...new Set(pools.map((p) => p.receiptToken.toString()).filter((m) => !supplies.has(m))),
+    ]
+    if (missing.length) {
+      try {
+        const extra = await this.connection.getMultipleAccountsInfo(
+          missing.map((m) => new PublicKey(m))
+        )
+        missing.forEach((mint, i) => {
+          if (extra[i]) {
+            try {
+              supplies.set(mint, Number(unpackMint(new PublicKey(mint), extra[i]).supply))
+            } catch {
+              // Ignore unreadable mint account.
+            }
+          }
+        })
+      } catch (err) {
+        if (this.enableLogging) {
+          console.error('receipt mints not readable from chain:', err)
+        }
+      }
+    }
+
+    return pools.map((pool) => {
+      const receiptTokenMint = pool.receiptToken.toString()
+      return {
+        id: Number(pool.id),
+        stakeRate: Number(pool.stakeRate),
+        unstakeRate: Number(pool.unstakeRate),
+        nonce: Number(pool.nonce),
+        maxSupply: Number(pool.receiptMaxSupply),
+        stakeTokenMint: pool.stakeToken.toString(),
+        receiptTokenMint,
+        currentSupply: supplies.get(receiptTokenMint),
+      }
+    })
   }
 
   async getTransactions(address, limit = 20, offset = 0) {

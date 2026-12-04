@@ -1,5 +1,7 @@
-import { Keypair, PublicKey, ComputeBudgetProgram } from '@solana/web3.js'
+import { Keypair, PublicKey, ComputeBudgetProgram, SystemProgram } from '@solana/web3.js'
+import { MintLayout, MINT_SIZE, TOKEN_PROGRAM_ID } from '@solana/spl-token'
 import { SynatraClient, RATE_SCALE, SYNATRA_PROGRAM_ADDRESS, getPoolPda, getClaimRecordPda } from '../SynatraClient.js'
+import { BN } from '../src/core.js'
 import { SynatraAdminClient } from '../admin.js'
 
 const RPC_URL = 'https://api.mainnet-beta.solana.com'
@@ -170,5 +172,104 @@ describe('Public vs Admin Surface Separation', () => {
     } finally {
       globalThis.fetch = origFetch
     }
+  })
+
+  test('getPools on-chain fallback batches pools and known receipt mints in one getMultipleAccountsInfo call', async () => {
+    const client = new SynatraClient(RPC_URL, null, '')
+    const receipt0 = Keypair.generate().publicKey
+    const receipt1 = Keypair.generate().publicKey
+    const makePool = async (id, receiptToken) => ({
+      data: await client.program.coder.accounts.encode('pool', {
+        id: new BN(id),
+        manager: PublicKey.default,
+        oracle: PublicKey.default,
+        stakeToken: new PublicKey(SOL_MINT),
+        receiptToken,
+        stakeRate: new BN(105_000),
+        unstakeRate: new BN(104_500),
+        receiptMaxSupply: new BN(5_000_000),
+        nonce: new BN(id),
+      }),
+      owner: client.programPublicKey,
+      lamports: 1,
+      executable: false,
+    })
+    const makeMint = (supply) => {
+      const data = Buffer.alloc(MINT_SIZE)
+      MintLayout.encode(
+        {
+          mintAuthorityOption: 0,
+          mintAuthority: PublicKey.default,
+          supply: BigInt(supply),
+          decimals: 6,
+          isInitialized: true,
+          freezeAuthorityOption: 0,
+          freezeAuthority: PublicKey.default,
+        },
+        data
+      )
+      return { data, owner: TOKEN_PROGRAM_ID, lamports: 1, executable: false }
+    }
+    const accounts = new Map([
+      [client._getPoolPublicKey(0).toBase58(), await makePool(0, receipt0)],
+      [client._getPoolPublicKey(1).toBase58(), await makePool(1, receipt1)],
+      [receipt0.toBase58(), makeMint(1234)],
+      [receipt1.toBase58(), makeMint(5678)],
+    ])
+    const rpcCalls = []
+    client.connection.getMultipleAccountsInfo = async (keys) => {
+      rpcCalls.push(keys.length)
+      return keys.map((k) => accounts.get(k.toBase58()) ?? null)
+    }
+    const pools = await client.getPools([0, 1], {
+      knownReceiptMints: [receipt0.toBase58(), receipt1.toBase58()],
+    })
+    expect(rpcCalls).toEqual([4])
+    expect(pools.map((p) => [p.id, p.currentSupply])).toEqual([
+      [0, 1234],
+      [1, 5678],
+    ])
+  })
+
+  test('zap accepts string stakeAmount and rejects with signature/txError/failedProgramId/logs on on-chain failure', async () => {
+    const user = Keypair.generate()
+    const receiptToken = Keypair.generate().publicKey
+    const client = new SynatraClient(RPC_URL, user, '')
+    client.getPool = async () => ({
+      stakeToken: new PublicKey(SOL_MINT),
+      receiptToken,
+      nonce: 0,
+    })
+    client.provider.wallet = { signTransaction: async (tx) => tx }
+    const swapIx = SystemProgram.transfer({ fromPubkey: user.publicKey, toPubkey: user.publicKey, lamports: 1 })
+    const swapInstructions = {
+      swapInstruction: {
+        programId: swapIx.programId.toBase58(),
+        accounts: swapIx.keys.map((k) => ({ ...k, pubkey: k.pubkey.toBase58() })),
+        data: Buffer.from(swapIx.data).toString('base64'),
+      },
+      addressLookupTableAddresses: [],
+    }
+    const sig = '5j7s8K9wQ2nR4tY6uV8xZ1aB3cD5eF7gH9iJ1kL3mN5oP7qR9sT2uV4wX6yZ8aB'
+    const err = { InstructionError: [1, { Custom: 6001 }] }
+    client.connection.getLatestBlockhash = async () => ({
+      blockhash: Keypair.generate().publicKey.toBase58(),
+      lastValidBlockHeight: 100,
+    })
+    client.connection.sendRawTransaction = async () => sig
+    client.connection.confirmTransaction = async () => ({ value: { err } })
+    client.connection.getTransaction = async () => ({ meta: { logMessages: ['Program failed'] } })
+
+    let caught
+    try {
+      await client.zap(0, swapInstructions, '1000000')
+    } catch (e) {
+      caught = e
+    }
+    expect(caught).toBeDefined()
+    expect(caught.signature).toBe(sig)
+    expect(caught.txError).toEqual(err)
+    expect(caught.failedProgramId).toBe(SystemProgram.programId.toBase58())
+    expect(caught.logs).toEqual(['Program failed'])
   })
 })

@@ -14,6 +14,7 @@ export interface SynatraClientOptions {
   programAddress?: string | PublicKey;
   idlTarget?: IdlTarget;
   commitment?: Commitment;
+  apiTimeoutMs?: number;
 }
 
 export interface ResolveIdlOptions {
@@ -97,7 +98,10 @@ export declare class SynatraClient {
   getSignatureSlot(signature: string): Promise<number | null>;
   getCurrentSupply(poolIdOrMint: number | PublicKey | string): Promise<number>;
   getClaims(address?: PublicKey | string): Promise<unknown[]>;
-  getPools(): Promise<unknown[]>;
+  getPools(
+    poolIds?: number[] | null,
+    opts?: { knownReceiptMints?: Array<string | PublicKey> }
+  ): Promise<unknown[]>;
   getTransactions(address: string, limit?: number, offset?: number): Promise<unknown[]>;
   getApys(): Promise<unknown>;
   getPoolApy(poolId: number): Promise<unknown>;
@@ -106,9 +110,9 @@ export declare class SynatraClient {
   getPrices(): Promise<unknown>;
   getLatestPrices(): Promise<unknown>;
 
-  buildStakeInstruction(poolId: number, amount: number, opts?: BuildInstructionOptions): Promise<TransactionInstruction>;
-  buildUnstakeInstruction(poolId: number, receiptAmount: number, opts?: BuildInstructionOptions): Promise<TransactionInstruction>;
-  stake(poolId: number, amount: number): Promise<string>;
-  unstake(poolId: number, receiptAmount: number): Promise<string>;
-  zap(poolId: number, swapInstructions: Record<string, unknown>, stakeAmount: number): Promise<string>;
+  buildStakeInstruction(poolId: number, amount: number | bigint | string, opts?: BuildInstructionOptions): Promise<TransactionInstruction>;
+  buildUnstakeInstruction(poolId: number, receiptAmount: number | bigint | string, opts?: BuildInstructionOptions): Promise<TransactionInstruction>;
+  stake(poolId: number, amount: number | bigint | string): Promise<string>;
+  unstake(poolId: number, receiptAmount: number | bigint | string): Promise<string>;
+  zap(poolId: number, swapInstructions: Record<string, unknown>, stakeAmount: number | bigint | string): Promise<string>;
 }
