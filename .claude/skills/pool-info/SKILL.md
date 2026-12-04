@@ -1,26 +1,29 @@
 ---
 name: pool-info
-description: Read Synatra pool data with synatra-client, the stake and unstake rates, receipt supply, supply cap and token mints for the SOL and USDC pools. Read only. Use when a user asks about rates, capacity or pool addresses.
+description: Read Synatra pool data dynamically across all live pools (ySOL, yUSD, yBTC, yETH, yHYPE, yZEC) with synatra-client: stake and unstake rates, receipt supply, supply cap, and token mints. Read only.
 ---
 
 # Pool info
 
-Read only. No wallet needed.
+Read only. No wallet needed. Discover pools dynamically from `getPools()` — never hardcode `[0, 1]`.
 
 ```js
-import { SynatraClient } from 'synatra-client'
+import { SynatraClient, RATE_SCALE } from 'synatra-client'
 
 const client = new SynatraClient(rpcUrl, null)
-for (const poolId of [0, 1]) {
+const livePools = await client.getPools()
+for (const meta of livePools) {
+  const poolId = Number(meta.id)
   const pool = await client.getPool(poolId)
   if (!pool) continue
-  const supply = await client.getCurrentSupply(poolId)
+  const supply = await client.getCurrentSupply(pool.receiptToken)
   console.log({
     poolId,
+    symbol: meta.symbol,
     stakeToken: pool.stakeToken.toBase58(),
     receiptToken: pool.receiptToken.toBase58(),
-    stakeRate: pool.stakeRate / 100000, // underlying per receipt token, to deposit
-    unstakeRate: pool.unstakeRate / 100000, // underlying per receipt token, to redeem
+    stakeRate: pool.stakeRate / RATE_SCALE, // underlying per receipt token, to deposit
+    unstakeRate: pool.unstakeRate / RATE_SCALE, // underlying per receipt token, to redeem
     supply,
     cap: pool.receiptMaxSupply,
     room: pool.receiptMaxSupply - supply,
@@ -30,10 +33,11 @@ for (const poolId of [0, 1]) {
 
 ## Reading it
 
-- Rates are integers scaled by 100000. Divide to show them.
+- Rates are integers scaled by `RATE_SCALE` (`100000`). Divide to display them.
 - The unstake rate is what a holder gets back. The program keeps it between 90% and 100% of the
   stake rate.
-- Supply and cap are receipt token base units. Divide by the mint's decimals to show them.
-- For APY, TVL and rate history use the Synatra API or https://app.synatra.xyz. Do not compute or
-  quote APY from a single rate reading.
+- Supply and cap are receipt token base units. Divide by the mint's decimals (read via `getMint`)
+  to display them.
+- For APY, TVL and rate history use `SynatraApiClient` (`synatra-client/api`) or
+  https://app.synatra.xyz. Do not compute or quote APY from a single rate reading.
 - Say which network and when you read the numbers.

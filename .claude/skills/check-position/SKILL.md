@@ -1,44 +1,47 @@
 ---
 name: check-position
-description: Read a wallet's Synatra position with synatra-client, its ySOL and yUSD balances, what they redeem for at the current unstake rate, and its unstake claims. Read only. Use when a user asks what they hold, what it is worth or where a withdrawal stands.
+description: Read a wallet's Synatra position across all live pools (ySOL, yUSD, yBTC, yETH, yHYPE, yZEC) with synatra-client, what receipt balances redeem for at the current unstake rate, and open unstake claims. Read only.
 ---
 
 # Check a position
 
-Read only. No confirmation needed, and no keypair needed: the address is enough.
+Read only. No confirmation needed, and no keypair needed: the public address is enough.
 
 ## Steps
 
-1. Build a client with no keypair and the user's public key:
+1. Build a client with no keypair:
 
 ```js
-import { SynatraClient } from 'synatra-client'
+import { SynatraClient, previewUnstake } from 'synatra-client'
 import { PublicKey } from '@solana/web3.js'
 import { getAssociatedTokenAddressSync, getMint } from '@solana/spl-token'
 
 const client = new SynatraClient(rpcUrl, null)
 const owner = new PublicKey(address)
-client.userPublicKey = owner // read-only; getClaims needs it
 ```
 
-2. For each pool (0 and 1):
+2. Discover all live pools dynamically via `await client.getPools()` (never hardcode `[0, 1]`):
 
 ```js
-const pool = await client.getPool(poolId)
-const ata = getAssociatedTokenAddressSync(pool.receiptToken, owner)
-const mint = await getMint(client.connection, pool.receiptToken)
-let balance = 0
-try {
-  balance = Number((await client.connection.getTokenAccountBalance(ata)).value.amount)
-} catch {
-  // no token account means no balance
+const pools = await client.getPools()
+for (const meta of pools) {
+  const poolId = Number(meta.id)
+  const pool = await client.getPool(poolId)
+  if (!pool) continue
+  const ata = getAssociatedTokenAddressSync(pool.receiptToken, owner)
+  const mint = await getMint(client.connection, pool.receiptToken)
+  let balance = 0n
+  try {
+    balance = BigInt((await client.connection.getTokenAccountBalance(ata)).value.amount)
+  } catch {
+    // no token account means no balance
+  }
+  const redeemable = balance > 0n ? previewUnstake(balance, BigInt(pool.unstakeRate)) : 0n
+  console.log({ poolId, symbol: meta.symbol, balance: balance.toString(), decimals: mint.decimals, redeemable: redeemable.toString() })
 }
-const redeemable = Math.floor((balance * pool.unstakeRate) / 100000)
 ```
 
-   Show `balance / 10 ** mint.decimals` and the redeemable amount in SOL or USDC.
-
-3. Claims: `await client.getClaims()`. Report each with pool, receipt amount, owed amount
+3. Claims: `await client.getClaims(owner)`. Report each with pool, receipt amount, owed amount
    (`claimAmount`), unstake date and whether it is `fulfilled` (paid). Group open ones first.
 
 ## Report

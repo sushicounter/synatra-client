@@ -89,14 +89,24 @@ TypeScript declarations (`types/api.d.ts`) are generated deterministically from 
 
 ## Python and Rust
 
-Offline Python and Rust clients built on the same IDL live in [`python/`](python/README.md) and
-[`rust/`](rust/README.md). They derive the program addresses, build the `stake_sol`,
-`stake_token` and `unstake` instructions and decode pool and claim accounts. They are not part of
-the npm package.
+Offline Python and Rust clients built on the same canonical cluster-agnostic IDL pipeline live in
+[`python/`](python/README.md) and [`rust/`](rust/README.md). Both mirror the JS public/admin
+separation (`synatra_client` + `synatra_client.admin` in Python; `synatra_client` +
+`synatra_client::admin` in Rust), support `deployed` and `latest` targets plus custom `program_id`
+overrides, build all public and admin instructions offline, and decode `Pool`, `ClaimRecord`, and
+`Global` accounts. They are not part of the npm package.
+
+## MCP Server (Agents)
+
+A thin, zero-key MCP stdio server wrapping `SynatraClient` + `SynatraApiClient` lives in
+[`mcp/`](mcp/README.md) with its full specification in [`docs/MCP-DESIGN.md`](docs/MCP-DESIGN.md).
+It runs read-only by default across all live pools (`ySOL`, `yUSD`, `yBTC`, `yETH`, `yHYPE`,
+`yZEC`) and optionally exposes unsigned transaction building + simulation with `--enable-build`.
+It is not part of the npm package.
 
 ## Testing
 
 ```bash
-npm test      # Jest unit + vector tests
-npm run test:all  # JS, Python, and Rust test suites
+npm test          # Jest unit + admin + API + MCP + vector tests
+npm run test:all  # IDL sync + OpenAPI types + JS, Python, and Rust test suites
 ```

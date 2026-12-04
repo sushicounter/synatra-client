@@ -26,9 +26,8 @@ SYNATRA_DEVNET_KEYPAIR=/tmp/synatra-devnet-test.json node test/devnet-integratio
 
 ## Notes
 
-- The client hardcodes the mainnet program address. The script overrides `programPublicKey` for
-  PDA derivation, but `synatra-idl.json` carries the mainnet address too. If transactions fail
-  with a program-not-found error on devnet, that mismatch is the likely cause; report it rather
-  than editing the IDL.
-- The USDC pool test expects an insufficient balance on a fresh wallet. That is a pass.
-- Run `npm test` too. Six of its tests read mainnet and need a reachable mainnet RPC.
+- `SynatraClient` uses cluster-agnostic IDLs (`idl/{deployed,deployed-public,latest,latest-public}.json`)
+  and injects `programAddress` at construction (`{ programAddress, idlTarget }`). Set
+  `SYNATRA_IDL_TARGET=latest` if the devnet program runs an undeployed `main` build.
+- The token pool test expects an insufficient balance on a fresh wallet. That is a pass.
+- Run `npm run test:all` too to verify IDL sync, OpenAPI type sync, JS, Python, Rust, and MCP tests.
