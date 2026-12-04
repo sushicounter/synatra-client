@@ -9,6 +9,8 @@ import {
   getGlobalPda,
   getPda,
   getPoolPda,
+  previewStake,
+  previewUnstake,
   resolveIdl,
   toExactU64,
 } from './src/core.js'
@@ -23,6 +25,8 @@ export {
   getGlobalPda,
   getPda,
   getPoolPda,
+  previewStake,
+  previewUnstake,
   resolveIdl,
   toExactU64,
 }

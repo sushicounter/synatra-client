@@ -14,7 +14,11 @@ Unified npm package (`synatra-client` v2.2.0+) with three typed ES module entryp
 - **`synatra-client/admin`** (`admin.js`, `types/admin.d.ts`) — Full-IDL admin/manager/oracle client (`SynatraAdminClient`) supporting both zero-private-key unsigned instruction builders (for `synatraxyz/observatory` → `synatraxyz/multisig` proposals) and direct signer helpers.
 - **`synatra-client/api`** (`api.js`, `types/api.d.ts`) — Lightweight read-only REST client for `https://api.synatra.xyz` with TypeScript schemas generated deterministically from `openapi/synatra-api.json` (synced from `synatraxyz/api`).
 
-`python/` and `rust/` hold offline Python and Rust clients built on `synatra-idl.json` (each carries a copy, kept identical by tests). They derive PDAs/ATAs, build `stake_sol`, `stake_token`, and `unstake` instructions, and decode `Pool` and `ClaimRecord`; they do not call an RPC node or sign. `test/vectors.json`, written by `node test/vectors.js` from the JS stack, validates all three. The npm package stays JS/TS-only, and nothing is published to npm, PyPI, or crates.io without counter's yes.
+`python/` and `rust/` hold offline Python (`synatra_client` + `synatra_client.admin`) and Rust (`synatra_client` + `synatra_client::admin`) clients built on all four canonical cluster-agnostic IDLs (`idl/{deployed,deployed-public,latest,latest-public}.json`, kept in sync via `npm run idl:sync` and verified by `npm run idl:check`). They mirror the JS public/admin split, support `deployed` vs `latest` targets and custom `program_id` overrides, build all public and admin instructions offline, preview fixed-point rates (`RATE_SCALE = 100_000`), and decode `Pool`, `ClaimRecord`, and `Global`; they never call an RPC node or sign. `test/vectors.json`, written by `node test/vectors.js` from the JS/Anchor stack, validates all three.
+
+`mcp/` holds a thin, zero-key MCP stdio server wrapping `SynatraClient` + `SynatraApiClient` (read-only by default across all live pools `0–5`, with opt-in `--enable-build` for unsigned base64 transactions + RPC simulation). Design doc: [`docs/MCP-DESIGN.md`](docs/MCP-DESIGN.md) (`synatraxyz/client#6`).
+
+The npm package stays JS/TS-only (`python/`, `rust/`, `mcp/`, and `docs/` are excluded from `package.json` `files`), and nothing is published to npm, PyPI, or crates.io without counter's yes.
 
 - App: https://app.synatra.xyz
 - Docs: https://app.synatra.xyz/docs/
@@ -65,8 +69,8 @@ means it has been paid.
 
 Task guides live in `.claude/skills/`. Any agent can read them as plain Markdown.
 
-- [stake](.claude/skills/stake/SKILL.md): deposit SOL or USDC for ySOL or yUSD.
-- [unstake](.claude/skills/unstake/SKILL.md): redeem ySOL or yUSD into a claim.
+- [stake](.claude/skills/stake/SKILL.md): deposit a supported asset for its yAsset (ySOL, yUSD, yBTC, yETH, yHYPE, yZEC).
+- [unstake](.claude/skills/unstake/SKILL.md): redeem a yAsset into a claim record.
 - [check-position](.claude/skills/check-position/SKILL.md): receipt balance, its value and open
   claims.
 - [pool-info](.claude/skills/pool-info/SKILL.md): rates, supply and cap for each pool.
@@ -95,12 +99,15 @@ These apply to every agent, every time.
 
 ```bash
 npm install
+npm run idl:sync                  # sync canonical idl/*.json + synatra-idl.json to python/ and rust/
+npm run idl:check                 # verify Python/Rust IDL copies match canonical sources
 npm run api:types                 # regenerate types/api.d.ts from openapi/synatra-api.json
 npm run api:types:check           # verify types/api.d.ts matches openapi/synatra-api.json
-npm test                          # Jest unit + admin + API + vector tests
+npm test                          # Jest unit + admin + API + MCP + vector tests
 npm run test:python               # Python client (stdlib unittest, Python 3.9+)
 npm run test:rust                 # Rust client (cargo test)
-npm run test:all                  # api:types:check + JS + Python + Rust
+npm run test:all                  # idl:check + api:types:check + JS + Python + Rust
+npm run mcp                       # start read-only MCP stdio server (pass -- --enable-build for unsigned tx tools)
 npm run vectors                   # rewrite test/vectors.json after an IDL change
 node test/devnet-integration.js   # devnet integration tests, see the devnet-testing skill
 ```
@@ -108,7 +115,7 @@ node test/devnet-integration.js   # devnet integration tests, see the devnet-tes
 - Node 20.10 or newer (the client imports JSON with `with { type: 'json' }`).
 - Six unit tests read mainnet through `https://api.mainnet-beta.solana.com` and time out where
   that RPC is unreachable; the others run offline.
-- After syncing `idl/*.json` from `synatraxyz/solana` or updating `synatra-idl.json`, copy `synatra-idl.json` to `python/synatra_client/` and `rust/`, then run `npm run vectors`; `npm test` fails until all three copies and the vectors agree.
+- After syncing `idl/*.json` from `synatraxyz/solana`, run `npm run idl:sync && npm run vectors`; `npm run test:all` fails until JS, Python, Rust, and `test/vectors.json` agree.
 - After syncing `openapi/synatra-api.json` from `synatraxyz/api`, run `npm run api:types` and verify `npm run api:types:check`.
 - `package.json` `files` publishes `SynatraClient.js`, `admin.js`, `api.js`, `src/`, `types/`, `idl/`, `openapi/`, `synatra-idl.json`, and `README.md`.
 - Publishing to npm and merging to `main` wait for the maintainer, counter.

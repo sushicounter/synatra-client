@@ -28,6 +28,8 @@ export {
   getGlobalPda,
   getPda,
   getPoolPda,
+  previewStake,
+  previewUnstake,
   resolveIdl,
   toExactU64,
 } from './index.d.ts';
@@ -35,12 +37,13 @@ export {
 export interface GlobalAccount {
   admin: PublicKey;
   count: number | string;
-  publicPoolCreation?: boolean;
+  allowPublicPoolCreation?: boolean;
   [key: string]: unknown;
 }
 
 export interface AdminSignerOptions {
   signer?: PublicKey | string;
+  manager?: PublicKey | string;
   payer?: PublicKey | string;
 }
 

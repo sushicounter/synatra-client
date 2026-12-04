@@ -1,6 +1,11 @@
 {
   "programId": "synatfE5AvWtbDT9sSvDsF9gmeqR9qeq3FA84bhxWur",
+  "devnetProgramId": "G2HTbxYa9XpiZviwnjtTrPCpfRxT8c6L9BvvJFo59ESx",
   "user": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+  "payer": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "manager": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+  "oracle": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+  "destination": "SysvarRent111111111111111111111111111111111",
   "receiptMints": [
     "yso11GJ3cEsFbmLV9XaFNg2rAmH9yN4oNNbGSDUAVq6",
     "yUSDGaRxJ2Xh4nJdqaR1JRHLxEr7BTCqdnfhSaaETPE"
@@ -22,6 +27,11 @@
       "bump": 254
     },
     {
+      "seed": "pool-5",
+      "address": "9pvNV785eDovZgEsnrmjaUBFtr2xEbuTxbbrmpJWMmdC",
+      "bump": 252
+    },
+    {
       "seed": "claim-0-0",
       "address": "5fETgA9LZWQi8ahrX6Nu8jBEHab1Kb6NVofBhxPXxmid",
       "bump": 255
@@ -29,6 +39,28 @@
     {
       "seed": "claim-1-42",
       "address": "fByn3MZXM5AHRugKWii4d1mMn863RX4BfJg8Pnixzip",
+      "bump": 255
+    }
+  ],
+  "customProgramPdas": [
+    {
+      "seed": "global",
+      "address": "ju4ZuSLFB7hMpqSqt6wo7XSmTwjqVjAYXK9c1n2C49v",
+      "bump": 255
+    },
+    {
+      "seed": "pool-0",
+      "address": "A7hupAj4xJPGhub2MV4NpZ6GaEWjkqCDrpLyTVLtrkhP",
+      "bump": 254
+    },
+    {
+      "seed": "pool-5",
+      "address": "APhWFYy9pb9WNVzU2R59CLCU9XoajmorHDn65ubm9GAp",
+      "bump": 254
+    },
+    {
+      "seed": "claim-5-7",
+      "address": "GoPHZZjvijf36xJpms6xnFAPkx91ypUC6jHompkeHT2t",
       "bump": 255
     }
   ],
@@ -216,6 +248,873 @@
       "data": "5a5f6b2acd7c32e100ca9a3b00000000"
     }
   ],
+  "latestPublicInstructions": [
+    {
+      "name": "stake_sol",
+      "poolId": 0,
+      "amount": "1000000000",
+      "payer": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+      "keys": [
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "2wMDWx7a1PpbrsnNAHGJLPMgRs7H3pcYxqmmkQrzLxHg",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "yso11GJ3cEsFbmLV9XaFNg2rAmH9yN4oNNbGSDUAVq6",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "Crgowsjcg26p2EGeQjwzWnznCL2LbAQVGgzkcVRKoDBh",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "c8269d9bf539eca800ca9a3b00000000"
+    },
+    {
+      "name": "stake_token",
+      "poolId": 1,
+      "amount": "1000000000",
+      "keys": [
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "Fm8E4fEAiRraWP2EhMfycyYzYdvNgzQiKUwhxCCUB4ho",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "yUSDGaRxJ2Xh4nJdqaR1JRHLxEr7BTCqdnfhSaaETPE",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "C4PRXFV6Gf5mytVZb6RoeLsG8CjcFWzR2EJ3dvwPTUJH",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "7FMmXWhG1FaMU8ZdoRgxpjrmGUfzhea8PLEZFarxuHfM",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "DME9KG2K16wTWvpMrijFHDzsENZAf1YS7DLwzWG2AiHU",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "bf7fc165256057d300ca9a3b00000000"
+    },
+    {
+      "name": "unstake",
+      "poolId": 1,
+      "nonce": 42,
+      "amount": "1000000000",
+      "keys": [
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "Fm8E4fEAiRraWP2EhMfycyYzYdvNgzQiKUwhxCCUB4ho",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "yUSDGaRxJ2Xh4nJdqaR1JRHLxEr7BTCqdnfhSaaETPE",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "7FMmXWhG1FaMU8ZdoRgxpjrmGUfzhea8PLEZFarxuHfM",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "fByn3MZXM5AHRugKWii4d1mMn863RX4BfJg8Pnixzip",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "5a5f6b2acd7c32e100ca9a3b00000000"
+    }
+  ],
+  "adminInstructions": [
+    {
+      "target": "deployed",
+      "name": "initialize",
+      "params": {
+        "signer": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+        "admin": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "count": "0",
+        "allow_public_pool_creation": false
+      },
+      "keys": [
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "HjYuxB8x4R8u9BYk4cwgneutNWoLAzQGRfXqSY9JmxLt",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "afaf6d1f0d989bed850f2d6e02a47af824d09ab69dc42d70cb28cbfa249fb7ee57b9d256c12762ef000000000000000000"
+    },
+    {
+      "target": "deployed",
+      "name": "create_pool",
+      "params": {
+        "signer": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+        "pool_id": 2,
+        "manager": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "oracle": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+        "stake_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "receipt_token": "yUSDGaRxJ2Xh4nJdqaR1JRHLxEr7BTCqdnfhSaaETPE",
+        "stake_rate": "100000",
+        "unstake_rate": "100000",
+        "receipt_max_supply": "1000000000000",
+        "nonce": "0"
+      },
+      "keys": [
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "HjYuxB8x4R8u9BYk4cwgneutNWoLAzQGRfXqSY9JmxLt",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "6C616cLqkzTYm2GYZWmKES3RErXa5X8GLKWLiMP4mj4B",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "yUSDGaRxJ2Xh4nJdqaR1JRHLxEr7BTCqdnfhSaaETPE",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "e992d18ecf6840bc850f2d6e02a47af824d09ab69dc42d70cb28cbfa249fb7ee57b9d256c12762ef054a535a992921064d24e87160da387c7c35b5ddbc92bb81e41fa8404105448dc6fa7af3bedbad3a3d65f36aabc97431b1bbe4c2d2f6e0e47ca60203452f5d61a086010000000000a0860100000000000010a5d4e80000000000000000000000"
+    },
+    {
+      "target": "deployed",
+      "name": "set_rates",
+      "params": {
+        "signer": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+        "pool_id": 0,
+        "stake_rate": "105000",
+        "unstake_rate": "104500"
+      },
+      "keys": [
+        {
+          "pubkey": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "2wMDWx7a1PpbrsnNAHGJLPMgRs7H3pcYxqmmkQrzLxHg",
+          "signer": false,
+          "writable": true
+        }
+      ],
+      "data": "357cbcfd38d31d02289a0100000000003498010000000000"
+    },
+    {
+      "target": "deployed",
+      "name": "update_limit",
+      "params": {
+        "manager": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "pool_id": 1,
+        "new_limit": "5000000000"
+      },
+      "keys": [
+        {
+          "pubkey": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "Fm8E4fEAiRraWP2EhMfycyYzYdvNgzQiKUwhxCCUB4ho",
+          "signer": false,
+          "writable": true
+        }
+      ],
+      "data": "b54b2434455c5a4100f2052a01000000"
+    },
+    {
+      "target": "deployed",
+      "name": "fulfill_sol",
+      "params": {
+        "signer": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "pool_id": 0,
+        "nonce": 4,
+        "claimer": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"
+      },
+      "keys": [
+        {
+          "pubkey": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "2wMDWx7a1PpbrsnNAHGJLPMgRs7H3pcYxqmmkQrzLxHg",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "CDFW4zxftqkVYeh1WJ4dYJtww1AV36v34vPjaHhSphn8",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "a487082ea4c0dc16"
+    },
+    {
+      "target": "deployed",
+      "name": "fulfill_token",
+      "params": {
+        "signer": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "pool_id": 1,
+        "nonce": 42,
+        "stake_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "claimer": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"
+      },
+      "keys": [
+        {
+          "pubkey": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "Fm8E4fEAiRraWP2EhMfycyYzYdvNgzQiKUwhxCCUB4ho",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "fByn3MZXM5AHRugKWii4d1mMn863RX4BfJg8Pnixzip",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "F4YA4H7HeXLCvjLRKdh56FgE4cyHpPqLP1VCM6fEqEmX",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "C4PRXFV6Gf5mytVZb6RoeLsG8CjcFWzR2EJ3dvwPTUJH",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "dac60ca0e0de817b"
+    },
+    {
+      "target": "deployed",
+      "name": "withdraw_sol",
+      "params": {
+        "manager": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "pool_id": 0,
+        "amount": "500000000",
+        "destination": "SysvarRent111111111111111111111111111111111"
+      },
+      "keys": [
+        {
+          "pubkey": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "2wMDWx7a1PpbrsnNAHGJLPMgRs7H3pcYxqmmkQrzLxHg",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "SysvarRent111111111111111111111111111111111",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "91834a8841892a260065cd1d00000000"
+    },
+    {
+      "target": "deployed",
+      "name": "withdraw_token",
+      "params": {
+        "manager": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "pool_id": 1,
+        "amount": "250000000",
+        "token_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "destination": "SysvarRent111111111111111111111111111111111"
+      },
+      "keys": [
+        {
+          "pubkey": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "Fm8E4fEAiRraWP2EhMfycyYzYdvNgzQiKUwhxCCUB4ho",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "SysvarRent111111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "DME9KG2K16wTWvpMrijFHDzsENZAf1YS7DLwzWG2AiHU",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "dWQsUpeG8STt2VUfrN3NtuUzLLNarnfYdNNdZ2XWfhm",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "88ebb505656d395180b2e60e00000000"
+    },
+    {
+      "target": "latest",
+      "name": "initialize",
+      "params": {
+        "signer": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+        "admin": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "count": "0",
+        "allow_public_pool_creation": false
+      },
+      "keys": [
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "HjYuxB8x4R8u9BYk4cwgneutNWoLAzQGRfXqSY9JmxLt",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "afaf6d1f0d989bed850f2d6e02a47af824d09ab69dc42d70cb28cbfa249fb7ee57b9d256c12762ef000000000000000000"
+    },
+    {
+      "target": "latest",
+      "name": "create_pool",
+      "params": {
+        "signer": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+        "pool_id": 2,
+        "manager": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "oracle": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+        "stake_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "receipt_token": "yUSDGaRxJ2Xh4nJdqaR1JRHLxEr7BTCqdnfhSaaETPE",
+        "stake_rate": "100000",
+        "unstake_rate": "100000",
+        "receipt_max_supply": "1000000000000",
+        "nonce": "0"
+      },
+      "keys": [
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "HjYuxB8x4R8u9BYk4cwgneutNWoLAzQGRfXqSY9JmxLt",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "6C616cLqkzTYm2GYZWmKES3RErXa5X8GLKWLiMP4mj4B",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "yUSDGaRxJ2Xh4nJdqaR1JRHLxEr7BTCqdnfhSaaETPE",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "e992d18ecf6840bc850f2d6e02a47af824d09ab69dc42d70cb28cbfa249fb7ee57b9d256c12762ef054a535a992921064d24e87160da387c7c35b5ddbc92bb81e41fa8404105448dc6fa7af3bedbad3a3d65f36aabc97431b1bbe4c2d2f6e0e47ca60203452f5d61a086010000000000a0860100000000000010a5d4e80000000000000000000000"
+    },
+    {
+      "target": "latest",
+      "name": "set_rates",
+      "params": {
+        "signer": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+        "pool_id": 0,
+        "stake_rate": "105000",
+        "unstake_rate": "104500"
+      },
+      "keys": [
+        {
+          "pubkey": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "2wMDWx7a1PpbrsnNAHGJLPMgRs7H3pcYxqmmkQrzLxHg",
+          "signer": false,
+          "writable": true
+        }
+      ],
+      "data": "357cbcfd38d31d02289a0100000000003498010000000000"
+    },
+    {
+      "target": "latest",
+      "name": "update_limit",
+      "params": {
+        "manager": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "pool_id": 1,
+        "new_limit": "5000000000"
+      },
+      "keys": [
+        {
+          "pubkey": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "Fm8E4fEAiRraWP2EhMfycyYzYdvNgzQiKUwhxCCUB4ho",
+          "signer": false,
+          "writable": true
+        }
+      ],
+      "data": "b54b2434455c5a4100f2052a01000000"
+    },
+    {
+      "target": "latest",
+      "name": "fulfill_sol",
+      "params": {
+        "signer": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "pool_id": 0,
+        "nonce": 4,
+        "claimer": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"
+      },
+      "keys": [
+        {
+          "pubkey": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "2wMDWx7a1PpbrsnNAHGJLPMgRs7H3pcYxqmmkQrzLxHg",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "CDFW4zxftqkVYeh1WJ4dYJtww1AV36v34vPjaHhSphn8",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "a487082ea4c0dc16"
+    },
+    {
+      "target": "latest",
+      "name": "fulfill_token",
+      "params": {
+        "signer": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "pool_id": 1,
+        "nonce": 42,
+        "stake_token": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "claimer": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"
+      },
+      "keys": [
+        {
+          "pubkey": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "Fm8E4fEAiRraWP2EhMfycyYzYdvNgzQiKUwhxCCUB4ho",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "fByn3MZXM5AHRugKWii4d1mMn863RX4BfJg8Pnixzip",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "F4YA4H7HeXLCvjLRKdh56FgE4cyHpPqLP1VCM6fEqEmX",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "C4PRXFV6Gf5mytVZb6RoeLsG8CjcFWzR2EJ3dvwPTUJH",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "dac60ca0e0de817b"
+    },
+    {
+      "target": "latest",
+      "name": "withdraw_sol",
+      "params": {
+        "manager": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "pool_id": 0,
+        "amount": "500000000",
+        "destination": "SysvarRent111111111111111111111111111111111"
+      },
+      "keys": [
+        {
+          "pubkey": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "2wMDWx7a1PpbrsnNAHGJLPMgRs7H3pcYxqmmkQrzLxHg",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "SysvarRent111111111111111111111111111111111",
+          "signer": false,
+          "writable": true
+        }
+      ],
+      "data": "91834a8841892a260065cd1d00000000"
+    },
+    {
+      "target": "latest",
+      "name": "withdraw_token",
+      "params": {
+        "manager": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "pool_id": 1,
+        "amount": "250000000",
+        "token_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+        "destination": "SysvarRent111111111111111111111111111111111"
+      },
+      "keys": [
+        {
+          "pubkey": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+          "signer": true,
+          "writable": true
+        },
+        {
+          "pubkey": "Fm8E4fEAiRraWP2EhMfycyYzYdvNgzQiKUwhxCCUB4ho",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "SysvarRent111111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "DME9KG2K16wTWvpMrijFHDzsENZAf1YS7DLwzWG2AiHU",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "dWQsUpeG8STt2VUfrN3NtuUzLLNarnfYdNNdZ2XWfhm",
+          "signer": false,
+          "writable": true
+        },
+        {
+          "pubkey": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "11111111111111111111111111111111",
+          "signer": false,
+          "writable": false
+        }
+      ],
+      "data": "88ebb505656d395180b2e60e00000000"
+    },
+    {
+      "target": "latest",
+      "name": "update_config",
+      "variant": "both_some",
+      "params": {
+        "signer": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+        "new_admin": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "allow_public_pool_creation": true
+      },
+      "keys": [
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "HjYuxB8x4R8u9BYk4cwgneutNWoLAzQGRfXqSY9JmxLt",
+          "signer": false,
+          "writable": true
+        }
+      ],
+      "data": "1d9efcbf0a53db6301850f2d6e02a47af824d09ab69dc42d70cb28cbfa249fb7ee57b9d256c12762ef0101"
+    },
+    {
+      "target": "latest",
+      "name": "update_config",
+      "variant": "admin_none",
+      "params": {
+        "signer": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+        "new_admin": null,
+        "allow_public_pool_creation": false
+      },
+      "keys": [
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "HjYuxB8x4R8u9BYk4cwgneutNWoLAzQGRfXqSY9JmxLt",
+          "signer": false,
+          "writable": true
+        }
+      ],
+      "data": "1d9efcbf0a53db63000100"
+    },
+    {
+      "target": "latest",
+      "name": "update_pool_roles",
+      "variant": "oracle_only",
+      "params": {
+        "signer": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+        "pool_id": 0,
+        "new_manager": null,
+        "new_oracle": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+      },
+      "keys": [
+        {
+          "pubkey": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+          "signer": true,
+          "writable": false
+        },
+        {
+          "pubkey": "HjYuxB8x4R8u9BYk4cwgneutNWoLAzQGRfXqSY9JmxLt",
+          "signer": false,
+          "writable": false
+        },
+        {
+          "pubkey": "2wMDWx7a1PpbrsnNAHGJLPMgRs7H3pcYxqmmkQrzLxHg",
+          "signer": false,
+          "writable": true
+        }
+      ],
+      "data": "04de35caf66e78e30001054a535a992921064d24e87160da387c7c35b5ddbc92bb81e41fa8404105448d"
+    }
+  ],
   "accounts": [
     {
       "name": "Pool",
@@ -243,6 +1142,29 @@
         "fulfilled": true
       },
       "data": "OeUACUE+YAcBAAAAAAAAAGdSBVwgs+nYdGZW3fc4VVB/h6tth1I+THan+jYJapnrKQAAAAAAAACgJSYAAAAAAECWAQAAAAAAAQ=="
+    },
+    {
+      "name": "Global",
+      "fields": {
+        "admin": "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin",
+        "count": "6",
+        "allow_public_pool_creation": false
+      },
+      "data": "p+joschscn+FDy1uAqR6+CTQmradxC1wyyjL+iSft+5XudJWwSdi7wYAAAAAAAAAAA=="
+    }
+  ],
+  "rateMath": [
+    {
+      "kind": "stake",
+      "amount": "1000000000",
+      "rate": "104321",
+      "expected": "958579768"
+    },
+    {
+      "kind": "unstake",
+      "amount": "2500000",
+      "rate": "104000",
+      "expected": "2600000"
     }
   ]
 }

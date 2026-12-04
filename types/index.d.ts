@@ -55,6 +55,8 @@ export declare const SYNATRA_API_URL: string;
 export declare const SYNATRA_PROGRAM_ADDRESS: string;
 
 export declare function toExactU64(value: bigint | number | string | { toString(radix?: number): string }): number | string;
+export declare function previewStake(amount: number | bigint | string, stakeRate: number | bigint | string): bigint;
+export declare function previewUnstake(receiptAmount: number | bigint | string, unstakeRate: number | bigint | string): bigint;
 export declare function resolveIdl(opts?: ResolveIdlOptions): Record<string, unknown>;
 export declare function getPda(programId: PublicKey | string, seed: string): PublicKey;
 export declare function getGlobalPda(programId: PublicKey | string): PublicKey;

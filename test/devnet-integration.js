@@ -47,15 +47,10 @@ async function test(name, fn) {
 }
 
 async function main() {
-  // Override the hardcoded program address by patching the IDL
-  // The client reads from the IDL, so we construct with the devnet program
-  const client = new SynatraClient(DEVNET_RPC, wallet)
-  // The client hardcodes synatfE5... as program address. We need to override it.
-  // Since the IDL now has the devnet address (G2HTb...), the Program will use that.
-  // But programPublicKey used for PDA derivation still points to synatfE5...
-  // Let's fix that:
-  client.programPublicKey = new PublicKey(PROGRAM_ID)
-  client.globalPublicKey = client._getPda('global')
+  const client = new SynatraClient(DEVNET_RPC, wallet, undefined, 0, false, {
+    programAddress: PROGRAM_ID,
+    idlTarget: process.env.SYNATRA_IDL_TARGET || 'deployed',
+  })
 
   const connection = new Connection(DEVNET_RPC, 'confirmed')
 
@@ -184,9 +179,9 @@ async function main() {
   })
 
   await test('operations without wallet throws', async () => {
-    const noWalletClient = new SynatraClient(DEVNET_RPC)
-    noWalletClient.programPublicKey = new PublicKey(PROGRAM_ID)
-    noWalletClient.globalPublicKey = noWalletClient._getPda('global')
+    const noWalletClient = new SynatraClient(DEVNET_RPC, null, undefined, 0, false, {
+      programAddress: PROGRAM_ID,
+    })
     try {
       await noWalletClient.stake(0, 1000)
       assert(false, 'Should have thrown')

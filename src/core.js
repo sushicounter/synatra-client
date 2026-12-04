@@ -53,6 +53,48 @@ export function toExactU64(value) {
   return exact <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(exact) : exact.toString(10)
 }
 
+function toPositiveBigInt(value, label) {
+  let n
+  if (typeof value === 'bigint') {
+    n = value
+  } else if (typeof value === 'number') {
+    if (!Number.isInteger(value)) throw new Error(`${label} must be an integer`)
+    n = BigInt(value)
+  } else if (typeof value === 'string' && /^\d+$/.test(value)) {
+    n = BigInt(value)
+  } else {
+    throw new Error(`${label} must be a positive integer`)
+  }
+  if (n <= 0n) throw new Error(`${label} must be positive`)
+  return n
+}
+
+/**
+ * Preview minted receipt token base units for a deposit using exact on-chain integer math:
+ * `floor(amount * RATE_SCALE / stakeRate)`.
+ * @param {number|bigint|string} amount
+ * @param {number|bigint|string} stakeRate
+ * @returns {bigint}
+ */
+export function previewStake(amount, stakeRate) {
+  const amt = toPositiveBigInt(amount, 'amount')
+  const rate = toPositiveBigInt(stakeRate, 'stakeRate')
+  return (amt * BigInt(RATE_SCALE)) / rate
+}
+
+/**
+ * Preview underlying base units owed for an unstake using exact on-chain integer math:
+ * `floor(receiptAmount * unstakeRate / RATE_SCALE)`.
+ * @param {number|bigint|string} receiptAmount
+ * @param {number|bigint|string} unstakeRate
+ * @returns {bigint}
+ */
+export function previewUnstake(receiptAmount, unstakeRate) {
+  const amt = toPositiveBigInt(receiptAmount, 'receiptAmount')
+  const rate = toPositiveBigInt(unstakeRate, 'unstakeRate')
+  return (amt * rate) / BigInt(RATE_SCALE)
+}
+
 /**
  * Resolve a cluster-agnostic IDL artifact for a target release and client surface.
  * @param {Object} [opts]
