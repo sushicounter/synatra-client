@@ -92,14 +92,17 @@ export declare class SynatraClient {
 
   getPool(poolId: number): Promise<PoolAccount | null>;
   getClaimRecord(poolId: number, nonce: number): Promise<ClaimRecordAccount | null>;
+  getSignatureSlot(signature: string): Promise<number | null>;
   getCurrentSupply(poolIdOrMint: number | PublicKey | string): Promise<number>;
   getClaims(address?: PublicKey | string): Promise<unknown[]>;
   getPools(): Promise<unknown[]>;
   getTransactions(address: string, limit?: number, offset?: number): Promise<unknown[]>;
+  getApys(): Promise<unknown>;
   getPoolApy(poolId: number): Promise<unknown>;
-  getPoolsHistory(): Promise<unknown>;
+  getPoolsHistory(days?: number | null): Promise<unknown>;
   getStats(): Promise<unknown[]>;
   getPrices(): Promise<unknown>;
+  getLatestPrices(): Promise<unknown>;
 
   buildStakeInstruction(poolId: number, amount: number, opts?: BuildInstructionOptions): Promise<TransactionInstruction>;
   buildUnstakeInstruction(poolId: number, receiptAmount: number, opts?: BuildInstructionOptions): Promise<TransactionInstruction>;

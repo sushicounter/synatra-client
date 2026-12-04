@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { SYNATRA_API_URL, SynatraApiClient } from '../api.js'
 import { generateApiDts, runCheck } from '../scripts/generate-api-types.mjs'
-import { resolveIdl } from '../SynatraClient.js'
+import { SynatraClient, resolveIdl } from '../SynatraClient.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -74,5 +74,47 @@ describe('SynatraApiClient & OpenAPI types', () => {
     expect(codes.get('ZeroReceiptAmount')).toBe(6015)
     expect(codes.get('ZeroPayoutAmount')).toBe(6016)
     expect(codes.get('PoolTypeMismatch')).toBe(6018)
+  })
+
+  test('SynatraClient coalesces concurrent GETs and exposes getApys, getLatestPrices, and getSignatureSlot', async () => {
+    const originalFetch = globalThis.fetch
+    let fetchCalls = 0
+    let resolveFetch
+    globalThis.fetch = jest.fn(
+      (url) =>
+        new Promise((resolve) => {
+          fetchCalls += 1
+          resolveFetch = () =>
+            resolve({
+              ok: true,
+              status: 200,
+              json: async () => ({ url, calls: fetchCalls }),
+            })
+          if (!String(url).endsWith('/apys')) resolveFetch()
+        })
+    )
+    try {
+      const client = new SynatraClient('http://127.0.0.1:8899', null, 'https://api.example')
+      const p1 = client.getApys()
+      const p2 = client.getApys()
+      expect(fetchCalls).toBe(1)
+      resolveFetch()
+      const [r1, r2] = await Promise.all([p1, p2])
+      expect(r1).toEqual(r2)
+      expect(r1.url).toBe('https://api.example/apys')
+
+      const latestPrices = await client.getLatestPrices()
+      expect(latestPrices.url).toBe('https://api.example/prices')
+
+      const history = await client.getPoolsHistory(90)
+      expect(history.url).toMatch(/^https:\/\/api\.example\/pools\/history\?from=\d+$/)
+
+      client.connection.getSignatureStatus = jest.fn(async () => ({ value: { slot: 123456 } }))
+      expect(await client.getSignatureSlot('sig1')).toBe(123456)
+      client.connection.getSignatureStatus = jest.fn(async () => ({ value: null }))
+      expect(await client.getSignatureSlot('sig2')).toBeNull()
+    } finally {
+      globalThis.fetch = originalFetch
+    }
   })
 })
