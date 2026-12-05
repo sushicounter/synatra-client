@@ -39,7 +39,7 @@ describe('Doc governance & repo invariants', () => {
     const agents = readUtf8('AGENTS.md')
     expect(agents).toMatch(/^Leader:\s*@counter$/m)
     expect(agents).toContain('synatraxyz/agents')
-    expect(Buffer.byteLength(agents, 'utf8')).toBeLessThanOrEqual(3500)
+    expect(Buffer.byteLength(agents, 'utf8')).toBeLessThanOrEqual(1200)
 
     for (const banned of ['Lead agent:', 'MERGE_AUTHORITY:', FORBIDDEN_TAG]) {
       expect(agents).not.toContain(banned)
@@ -52,6 +52,8 @@ describe('Doc governance & repo invariants', () => {
       'PROJECTS.md',
       'COMMUNICATION.md',
       'docs/AGENT_RULES.md',
+      'docs/MCP-DESIGN.md',
+      '.claude/skills',
       '.github/workflows',
     ]) {
       expect(fs.existsSync(path.join(ROOT, rel))).toBe(false)
@@ -86,21 +88,6 @@ describe('Doc governance & repo invariants', () => {
       const clean = entry.replace(/\/+$/, '')
       expect(['python', 'rust', 'mcp', 'docs']).not.toContain(clean)
       expect(fs.existsSync(path.join(ROOT, entry))).toBe(true)
-    }
-  })
-
-  test('.claude/skills/*/SKILL.md contain no stale governance headers or org refs', () => {
-    const skillsDir = path.join(ROOT, '.claude', 'skills')
-    if (!fs.existsSync(skillsDir)) return
-    const dirs = fs.readdirSync(skillsDir, { withFileTypes: true }).filter((d) => d.isDirectory())
-
-    for (const dir of dirs) {
-      const skillPath = path.join(skillsDir, dir.name, 'SKILL.md')
-      if (!fs.existsSync(skillPath)) continue
-      const skillText = fs.readFileSync(skillPath, 'utf8')
-      for (const banned of [FORBIDDEN_TAG, 'Lead agent:', 'MERGE_AUTHORITY:']) {
-        expect(skillText).not.toContain(banned)
-      }
     }
   })
 

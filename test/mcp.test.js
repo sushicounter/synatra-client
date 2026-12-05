@@ -230,4 +230,31 @@ describe('Synatra MCP server (read-only + opt-in unsigned build)', () => {
     expect(parseConfigFromEnvAndArgs(['--enable-build'], {}).enableBuild).toBe(true)
     expect(parseConfigFromEnvAndArgs([], {}).enableBuild).toBe(false)
   })
+
+  test('preserves exact u64 BigInt precision above MAX_SAFE_INTEGER and bounds pool IDs', async () => {
+    const { runtime, wallet } = makeFixtures({ enableBuild: true })
+    const bigAmount = '9007199254740993'
+
+    const stakeRes = await runtime.callTool('build_stake_tx', {
+      pool: 0,
+      wallet: wallet.toBase58(),
+      amount: bigAmount,
+      simulate: false,
+    })
+    const stakeTx = Transaction.from(Buffer.from(stakeRes.unsignedTransactionBase64, 'base64'))
+    expect(stakeTx.instructions[0].data.readBigUInt64LE(8)).toBe(9007199254740993n)
+
+    const unstakeRes = await runtime.callTool('build_unstake_tx', {
+      pool: 0,
+      wallet: wallet.toBase58(),
+      receiptAmount: bigAmount,
+      simulate: false,
+    })
+    const unstakeTx = Transaction.from(Buffer.from(unstakeRes.unsignedTransactionBase64, 'base64'))
+    expect(unstakeTx.instructions[0].data.readBigUInt64LE(8)).toBe(9007199254740993n)
+
+    await expect(runtime.callTool('get_pool', { pool: 10001 })).rejects.toMatchObject({
+      code: 'INVALID_ARGUMENT',
+    })
+  })
 })

@@ -691,7 +691,7 @@ export function createSynatraMcpRuntime(options = {}) {
           if (!pool) {
             throw new McpToolError('POOL_NOT_FOUND', `Pool ${poolId} not found on-chain`)
           }
-          const ix = await client.buildStakeInstruction(poolId, Number(amount), {
+          const ix = await client.buildStakeInstruction(poolId, amount, {
             userPublicKey: wallet,
             payerPublicKey: payer,
             pool,
@@ -752,7 +752,7 @@ export function createSynatraMcpRuntime(options = {}) {
           if (!pool) {
             throw new McpToolError('POOL_NOT_FOUND', `Pool ${poolId} not found on-chain`)
           }
-          const ix = await client.buildUnstakeInstruction(poolId, Number(receiptAmount), {
+          const ix = await client.buildUnstakeInstruction(poolId, receiptAmount, {
             userPublicKey: wallet,
             payerPublicKey: payer,
             pool,
