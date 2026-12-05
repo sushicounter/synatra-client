@@ -5,9 +5,14 @@ import deployedPublicIdl from '../idl/deployed-public.json' with { type: 'json' 
 import latestFullIdl from '../idl/latest.json' with { type: 'json' }
 import latestPublicIdl from '../idl/latest-public.json' with { type: 'json' }
 
-const { Program, web3, setProvider, AnchorProvider } = anchor
-const BN = anchor.default?.BN || anchor.BN
-const Wallet = anchor.default?.Wallet || anchor.Wallet
+// Read optional CJS-interop (.default) and Node-only (Wallet) properties off a
+// shallow copy so browser ESM bundlers (Rollup/Vite) do not emit missing-export
+// warnings against @coral-xyz/anchor's browser entry.
+const anchorNs = { ...anchor }
+const anchorMod = anchorNs.default || anchorNs
+const { Program, web3, setProvider, AnchorProvider } = anchorMod
+const BN = anchorMod.BN || anchorNs.BN
+const Wallet = anchorMod.Wallet || anchorNs.Wallet
 const {
   AddressLookupTableAccount,
   ComputeBudgetProgram,
